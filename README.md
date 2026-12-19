@@ -88,10 +88,10 @@ python scripts/certify_barrier_and_qp.py
 ```text
 .
 ├── README.md
-├── paper.pdf                          # Compiled 16-page manuscript (vector Type 1 fonts)
+├── paper.pdf                          # Compiled 17-page manuscript (vector Type 1 fonts)
 ├── paper/
 │   ├── improved_aks.tex               # LaTeX manuscript source
-│   └── refs.bib                       # Verified bibliography (15 entries)
+│   └── refs.bib                       # Verified bibliography (21 entries)
 ├── lean/
 │   ├── lean-toolchain                 # leanprover/lean4:v4.33.1
 │   ├── lakefile.toml                  # Lake configuration (mathlib v4.33.1)
@@ -108,6 +108,17 @@ python scripts/certify_barrier_and_qp.py
     ├── certify_aks_constants.py       # Exact rational certification for Section 2 & Table 1
     └── certify_barrier_and_qp.py      # Analytic & numerical certification for Sections 3–4
 ```
+
+---
+
+## Companion Manuscripts & Literature Context
+
+This manuscript is part of a three-paper Lean 4 verified suite on the Alon–Krivelevich–Sudakov (2008) almost-regular induced subgraph problem:
+
+- **Universal Rank-$1$ Upper Bounds:** *Universal rank-$1$ upper bounds for nearly regular induced subgraphs: simultaneous improvement over Alon–Krivelevich–Sudakov and graphon variational structure* (Charroin, December 2026) — sharpens AKS (2008) Proposition 1.5 simultaneously for all $c \ge 1 + (\ln n)^{-1}$ to $f(G_n, c) \le (2 + o(1))\frac{\ln c}{\ln n} n$ and develops the graphon variational framework $\Psi^+(p, \varepsilon)$.
+- **One-Sided Spectral AKS:** *Breaking the $\varepsilon^2$ barrier for almost-regular induced subgraphs via one-sided spectral control: hereditary $\mathbf{1}^\perp$-interlacing, shifted concave peeling, and non-quasirandom separation* (Charroin, December 2026) — breaks the $\varepsilon^2$ barrier to $\varepsilon/\ln(1/\varepsilon)$ under $\lambda_{\max}(P_n A P_n) \le n^{1-\beta}$ (realizing the sub-constant mass escape hatch of Section 5 while remaining distinct from bounded VC-dimension classes).
+
+For the strictly regular case $c = 1$ (Erdős Problem #82), the bibliography cites the December 12, 2026 Lean 4 kernel-verified qualitative proof (`Erdos82.erdos_82`) by Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer (*Induced regular subgraphs of superlogarithmic order*, `conjectures.io`, strictly qualitative with no explicit quantitative rate), alongside recent 2026 preprints by Dyson–McKay (`arXiv:2604.08215`), Ramos–Hulak–de Queiroz (`arXiv:2604.23882`), Sun–Wang–Zeng (`arXiv:2607.09049`), Levy (`arXiv:2608.08169`), and Dyson (`arXiv:2612.14762`).
 
 ---
 
