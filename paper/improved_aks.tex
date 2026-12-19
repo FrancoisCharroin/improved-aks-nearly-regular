@@ -1,0 +1,845 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.72in,bottom=0.76in,left=0.74in,right=0.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{5pt plus 2pt minus 2pt}%
+  \setlength\belowdisplayskip{5pt plus 2pt minus 2pt}%
+  \setlength\abovedisplayshortskip{3pt plus 1pt minus 1pt}%
+  \setlength\belowdisplayshortskip{3pt plus 1pt minus 1pt}%
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -0.6ex minus -0.2ex}{1.0ex plus 0.2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.6ex plus -0.4ex minus -0.2ex}{0.6ex plus 0.2ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.1ex plus 0.3ex minus 0.1ex}{-0.8em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\setlist{topsep=2.5pt,itemsep=1.5pt,parsep=0pt}
+
+\newtheoremstyle{compactplain}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{compactremark}{4pt}{4pt}{\normalfont}{}{\itshape}{.}{0.5em}{}
+
+\theoremstyle{compactplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{mainprop}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{subprop}{Proposition}[theorem]
+\newtheorem{lemma}{Lemma}
+\theoremstyle{compactremark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dist}{dist}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar{d}}
+\newcommand{\Csharp}{C_{\mathrm{sharp}}}
+\newcommand{\Crat}{C_{\mathrm{rat}}}
+\newcommand{\Cqp}{C_{\mathrm{QP}}}
+\newcommand{\efrac}{\eps_{\mathrm{frac}}}
+\newcommand{\lean}[1]{\texttt{\footnotesize #1}}
+
+\hypersetup{
+  pdftitle={Removing the Logarithmic Factor from Almost-Regular Induced Subgraphs: Sharp Constants, Variational Regularization, and a Graphon Barrier},
+  pdfauthor={Francois Charroin}
+}
+
+\title{\vspace{-1.4em}\Large\bfseries Removing the Logarithmic Factor from\\[1pt]
+Almost-Regular Induced Subgraphs:\\[3pt]
+\large\normalfont Sharp Constants, Variational Regularization, and a Graphon Barrier}
+
+\author{Fran\c{c}ois Charroin}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.8em}
+
+\begin{abstract}
+\noindent Alon, Krivelevich, and Sudakov (2008) proved that every $n$-vertex graph of density $p$ contains a $(1+\eps)$-nearly regular induced subgraph on at least $0.5\,(\eps/6)^{(144/\eps^2)\ln(1/p)} n$ vertices, and that every $n$-vertex graph satisfies $f(n,1+\eps)\ge n^{\eps^2/(250\ln(1/\eps))}$. We eliminate the $\ln(1/\eps)$ factor from both exponents and determine the sharp limiting constant of the density-increment method. Every $n$-vertex graph with $d(G)\ge p$ and $n\ge (240/\eps^3)p^{-\Crat(\eps)/\eps^2}$ contains a $(1+\eps)$-nearly regular induced subgraph $G^*$ with $\delta(G^*)\ge 1$ and $|V(G^*)|>(1-\eps)p^{\Crat(\eps)/\eps^2}n$, where $\Crat(\eps)=\frac{81(1+\eps)^3+8\eps^3}{4(3+\eps)}\to \frac{27}{4}$ as $\eps\to 0^+$. For general graphs, $f(n,1+\eps)\ge n^{\eps^2/100}$ holds unconditionally for all $n\ge 1$ and $\eps\in(0,1]$, improving asymptotically to $f(n,1+\eps)\ge n^{\frac{4}{27+O(\eps)}\eps^2}$, with a dichotomy yielding either $\alpha(G)\ge n^{\frac{8}{81+O(\eps)}\eps^2}$ or a positive-degree $(1+\eps)$-nearly regular induced subgraph on more than $(1-\eps)n^{1/3}$ vertices. These deterministic bounds are formally verified in Lean~4 with Mathlib (zero \texttt{sorry}, standard axioms only).
+
+We further develop an independent variational regularization method via non-convex Box-QP maximization and an envelope integral identity that matches the same sharp constant $27/4$ while strictly outperforming unweighted peeling on unbalanced bipartite graphs. Finally, we explain why the $\eps^2$ scaling persists: using conditionally negative-definite graphons built from the interval distance kernel and periodic Riesz kernels on $\T=\R/\Z$ (together with a cell-averaged finite-graph transfer), we prove that no procedure extracting a constant-fraction nearly regular induced subgraph from a one-sided density cap $\eps_0$ can beat $\eps=\Omega_\gamma(\eps_0^{(1+\gamma)/(2+\gamma)})$, approaching $\eps_0^{1/2}$ as $\gamma\to 0^+$; we also exhibit a deterministic $4$-ary oscillation family showing that naive two-sided subgraph density increment fails to terminate.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords:} nearly regular induced subgraph, density increment, quadratic programming, graphons, fractional Laplacian, Lean~4.\\
+\textbf{MSC 2020:} 05C35, 05C55, 05D10, 05C80.
+
+%=============================================================================
+\section{Introduction}\label{sec:intro}
+%=============================================================================
+
+All graphs in this paper are finite, simple, and undirected. For a graph $G=(V,E)$ with $n=|V|$ vertices and $m=e(G)=|E|$ edges, let $G[S]$ denote the subgraph induced on $S\subseteq V$, $e_G(S):=|E(G[S])|$, and $\deg_{G[S]}(v)$ the degree of $v\in S$ in $G[S]$. Let $\Delta(H)$, $\delta(H)$, and $\dbar(H):=2e(H)/|V(H)|$ denote the maximum, minimum, and average degrees of a nonempty graph $H$.
+
+Following Alon, Krivelevich, and Sudakov~\cite{AKS08}, for $c\ge 1$ (written $c=1+\eps$ with $\eps>0$) a graph $H$ is \emph{$c$-nearly regular} if
+\begin{equation}\label{eq:def-nearly-reg}
+  \Delta(H) \le c\cdot\delta(H),
+\end{equation}
+equivalently $\deg_H(u)\le c\cdot\deg_H(v)$ for all $u,v\in V(H)$. Empty and edgeless (independent) graphs satisfy~\eqref{eq:def-nearly-reg} with $\Delta=\delta=0$. Define $f(G,c):=\max\{|S|:S\subseteq V(G),\ G[S]\text{ is $c$-nearly regular}\}$, $f(n,c):=\min_{|V(G)|=n} f(G,c)$, and, to certify nontrivial (positive-degree) induced subgraphs in the dense regime,
+\[
+  f^+(G,c):=\max\bigl\{|S|:S\subseteq V(G),\ G[S]\text{ is $c$-nearly regular and }\delta(G[S])\ge 1\bigr\}
+\]
+(taking $f^+(G,c)=0$ if no such $S$ exists). We use two density normalizations on $S\subseteq V$: combinatorial density $d(G[S]):=e_G(S)/\binom{|S|}{2}=\frac{2e_G(S)}{|S|(|S|-1)}$ ($|S|\ge 2$) and quadratic density $\rho(G[S]):=2e_G(S)/|S|^2$ ($|S|\ge 1$, $\rho(G[\emptyset]):=0$).
+
+\paragraph{Background.}
+The strictly regular case $c=1$ is the Erd\H{o}s--Fajtlowicz--Staton problem~\cite{Erd92,FMRS95,CG98} (Erd\H{o}s Problem~\#82), asking whether $f(n,1)/\log n \to \infty$. On December~17, 2026, a Lean~4 kernel-verified proof of this qualitative limit $f(n,1)/\log n \to \infty$ was certified on \texttt{conjectures.io} by Kohlmeyer and Kruer (\texttt{JenW1N}, with OpenAI assistance)~\cite{KK26}; however, the certified statement is strictly qualitative with no explicit quantitative rate disclosed, leaving quantitative lower bounds (such as $(\log n)^{1+\delta}$, $(\log n)^2/\log\log n$, or $n^c$) wide open. Beyond Ramsey's classical $f(n,1)=\Omega(\log n)$, upper bounds progressed from Bollob\'as's $f(n,1)\le c_\delta n^{1/2+\delta}$ to Alon, Krivelevich, and Sudakov's $f(n,1)=O(n^{1/2}\log^{3/4} n)$~\cite[Theorem~1.4]{AKS08}, and recently to Dyson and McKay's $f(n,1)\le (\sqrt{2e}+o(1))n^{1/2}$~\cite{DM26} (contrasting with $f(G(n,1/2),1)=\Theta(n^{2/3})$ a.a.s.~\cite{KSW11}). While non-induced regular subgraphs have seen major progress---notably Janzer and Sudakov's resolution of the Erd\H{o}s--Sauer problem~\cite{JS23}---the induced multiplicative parameter $f(n,c)$ for $c>1$ has seen no published improvement since~\cite{AKS08}.
+
+In~\cite{AKS08}, Alon, Krivelevich, and Sudakov proved $f(n,K)\ge n^{1-b/K}$ for $K\ge 2.1$ (Proposition~1.1) and $f(n,K)\le 7K n/\log n$ for $K\ge 2$ (Proposition~1.5; hence $f(n,1+\eps)\le 14n/\log n$ for all $\eps\in(0,1]$). For small $\eps>0$ and sufficiently large $n$, they established:
+\begin{equation}\label{eq:aks-bounds}
+  f(G,1+\eps) \ge 0.5\left(\frac{\eps}{6}\right)^{\frac{144}{\eps^2}\ln(1/p)} n
+  = 0.5\, p^{\frac{144\ln(6/\eps)}{\eps^2}} n
+  \quad\text{(if $d(G)\ge p$)},
+  \qquad\text{and}\qquad
+  f(n,1+\eps) \ge n^{\frac{\eps^2}{250\ln(1/\eps)}}
+\end{equation}
+\cite[Theorems~1.2--1.3]{AKS08}, together with the remark that every $n$-vertex graph contains either an independent set of size at least $n^{\frac{\eps^2}{250\ln(1/\eps)}}$ or a $(1+\eps)$-nearly regular induced subgraph on at least $0.5\,n^{1/3}$ vertices.
+
+A close inspection of~\cite{AKS08} shows that neither bound in~\eqref{eq:aks-bounds} uses random sampling or Chernoff concentration. The $\ln(1/\eps)$ factor stems purely from a scale mismatch in the deterministic density-increment lemma~\cite[Lemma~2.3]{AKS08}: passing to subsets of size at least $\eps_0 n_i$ (with $\eps_0=\eps^2/36$) loses a factor of $\eps_0$ per step over $\Theta(\eps_0^{-1}\ln(1/p))$ steps, incurring $\eps_0^{\Theta(\eps_0^{-1}\ln(1/p))}=p^{\Theta(\eps^{-2}\ln(1/\eps))}$. Replacing $\eps_0$ by a \emph{constant} shrinkage factor $q\in(0,1)$ (and optimizing $q=1-\Theta(\eps)$ while retaining the internal edges $e_1$ of the trimmed high-degree set) removes $\ln(1/\eps)$ completely and yields the sharp limiting constant $27/4$.
+
+\subsection*{Main Results}
+
+For $\eps\in(0,1]$, define the log-free rational exponent function and its exact logarithmic counterpart:
+\begin{equation}\label{eq:Crat-def}
+  \Crat(\eps) := \frac{81(1+\eps)^3 + 8\eps^3}{4(3+\eps)},
+  \qquad
+  \Csharp(\eps) := \frac{\ln\!\left(\frac{3(1+\eps)}{3+\eps}\right)}{\ln\!\left(1+\frac{8\eps^3}{81(1+\eps)^3}\right)}\,\eps^2.
+\end{equation}
+By Lemma~\ref{lem:Crat}, $\Csharp(\eps)\le \Crat(\eps)$ on $(0,1]$, $\lim_{\eps\to 0^+}\Csharp(\eps)=\lim_{\eps\to 0^+}\Crat(\eps)=\frac{27}{4}=6.75$, $\Crat(\eps)\le \frac{27}{4}(1+4\eps)\le 20$ on $(0,1/2]$, and $\Crat(\eps)\le 41$ on $(0,1]$.
+
+\begin{theorem}[Improved Dense AKS---No $\ln(1/\eps)$, Sharp Constant $27/4$]\label{thm:dense}
+Let $\eps\in(0,1]$, $p\in(0,1]$, and let $G$ be a simple graph on $n$ vertices with combinatorial density $d(G)\ge p$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em]
+  \item \textup{(Sharp non-asymptotic form.)} Whenever $n\ge \frac{240}{\eps^3}\,p^{-\Crat(\eps)/\eps^2}$, $G$ contains a $(1+\eps)$-nearly regular induced subgraph $G^*=G[S^*]$ satisfying
+  \[
+    |S^*| > \left(1 - \frac{2\eps}{3(1+\eps)}\right) p^{\Crat(\eps)/\eps^2} n
+    > (1-\eps)\, p^{\Crat(\eps)/\eps^2} n,
+    \qquad
+    \delta(G^*) > \frac{p^{\Crat(\eps)/\eps^2} n - 1}{1+\eps}\, p > 0 \quad (\text{hence }\delta(G^*)\ge 1).
+  \]
+  In particular, $f^+(G,1+\eps) > (1-\eps)\,p^{\frac{27/4+O(\eps)}{\eps^2}} n$. The identical statement holds with $\Csharp(\eps)\le\Crat(\eps)$ in place of $\Crat(\eps)$.
+  \item \textup{(Universal constant envelopes.)} Consequently, for $\eps\in(0,1/2]$ and $n\ge \frac{240}{\eps^3}p^{-\frac{27(1+4\eps)}{4\eps^2}}$, $f^+(G,1+\eps)>(1-\eps)p^{\frac{27}{4}(1+4\eps)/\eps^2}n$ (and $>(1-\eps)p^{20/\eps^2}n$ for $n\ge \frac{240}{\eps^3}p^{-20/\eps^2}$); for $\eps\in(0,1]$ and $n\ge \frac{240}{\eps^3}p^{-41/\eps^2}$, $f^+(G,1+\eps)>(1-\eps)p^{41/\eps^2}n$. Using fixed $q=\frac{1}{2}$ (Remark~\ref{rem:fixed-q}), $f^+(G,1+\eps)>\frac{1}{2}p^{15/\eps^2}n$ for $\eps\in(0,1/2]$, $n\ge \frac{1000}{\eps^2}p^{-15/\eps^2}$, and $f^+(G,1+\eps)>\frac{1}{2}p^{23/\eps^2}n$ for $\eps\in(0,1]$, $n\ge \frac{1000}{\eps^2}p^{-23/\eps^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Improved General AKS---Universal All-$n$ and Sharp $4/27$ Bounds]\label{thm:general}
+Let $\eps\in(0,1]$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em]
+  \item \textup{(Universal all-$n\ge 1$ bounds.)} For every integer $n\ge 1$ and every $\eps\in(0,1]$, $f(n,1+\eps)\ge n^{\eps^2/100}$. With fixed $q=\frac{1}{2}$ (Remark~\ref{rem:fixed-q}), $f(n,1+\eps)\ge n^{\eps^2/60}$ for all $n\ge 1$, $\eps\in(0,1]$, and $f(n,1+\eps)\ge n^{\eps^2/36}$ for all $n\ge 1$, $\eps\in(0,1/2]$.
+  \item \textup{(Sharp $4/27$ form.)} For every integer $n\ge (240/\eps^3)^{\frac{2\Crat(\eps)+3\eps^2}{3\eps^2}}$,
+  \[
+    f(n,1+\eps) \ge n^{\frac{\eps^2}{\Crat(\eps)+2\eps^2}}
+    = n^{\frac{4}{27+O(\eps)}\eps^2},
+    \qquad\text{where}\qquad
+    \lim_{\eps\to 0^+} \bigl(\Crat(\eps)+2\eps^2\bigr)^{-1} = \frac{4}{27}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Sharp Dichotomy: $8/81$ vs.\ $(1-\eps)n^{1/3}$]\label{cor:dichotomy}
+For every $\eps\in(0,1]$ and every integer $n\ge (240/\eps^3)^3 = 13{,}824{,}000/\eps^9$, every $n$-vertex simple graph $G$ satisfies at least one of the following:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $\alpha(G)\ge n^{\frac{2\eps^2}{3\Crat(\eps)+\eps^2}} = n^{\frac{8}{81+O(\eps)}\eps^2}$; or
+  \item $G$ contains a $(1+\eps)$-nearly regular induced subgraph $G^*$ with $\delta(G^*)\ge 1$ and $|V(G^*)| > \bigl(1-\frac{2\eps}{3(1+\eps)}\bigr)n^{1/3} > (1-\eps)n^{1/3}$.
+\end{enumerate}
+\end{corollary}
+
+Table~\ref{tab:aks-comp} compares our exponent constants verbatim against~\cite{AKS08} (certified in \texttt{scripts/certify\_aks\_constants.py}): gains reach $20.8\times$ at $\eps=0.5$, $133.3\times$ (dense) and $166.1\times$ (general) at $\eps=0.01$, and diverge as $\Theta(\ln(1/\eps))$ as $\eps\to 0^+$.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of exponent constants against Alon--Krivelevich--Sudakov~\cite{AKS08}. Dense columns report $C(\eps)$ in $p^{C(\eps)/\eps^2}n$; general columns report $D(\eps)$ in $n^{\eps^2/D(\eps)}$.}
+\label{tab:aks-comp}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$\eps$ & AKS~\cite{AKS08} & Thm~\ref{thm:dense} & Thm~\ref{thm:dense} & Fixed $q=\frac{1}{2}$ & Dense & AKS~\cite{AKS08}$^*$ & Thm~\ref{thm:general}(b) & Gen. \\
+ & $144\ln(6/\eps)$ & $\Csharp(\eps)$ & $\Crat(\eps)$ & $C_{1/2}(\eps)$ & Gain & $250\ln(1/\eps)$ & $\Crat+2\eps^2$ & Gain \\
+\midrule
+$0.500$ & $357.83$ & $17.21$ & $19.60$ & $14.64$ & $20.8\times$ & $173.29^*$ & $20.10$ & $8.6\times$ \\
+$0.200$ & $489.77$ & $10.31$ & $10.94$ & $14.57$ & $47.5\times$ & $402.36^*$ & $11.02$ & $36.5\times$ \\
+$0.100$ & $589.59$ & $8.43$ & $8.70$ & $14.56$ & $70.0\times$ & $575.65^*$ & $8.72$ & $66.1\times$ \\
+$0.050$ & $689.40$ & $7.56$ & $7.69$ & $14.56$ & $91.2\times$ & $748.93^*$ & $7.69$ & $97.4\times$ \\
+$0.010$ & $921.16$ & $6.91$ & $6.93$ & $14.56$ & $133.3\times$ & $1151.29^*$ & $6.93$ & $166.1\times$ \\
+$0.001$ & $1252.73$ & $6.77$ & $6.77$ & $14.56$ & $185.2\times$ & $1726.94^*$ & $6.77$ & $255.2\times$ \\
+\midrule
+$\to 0^+$ & $\to\infty$ & $6.75$ & $6.75$ & $7.69^{**}$ & $\Theta(\ln\frac{1}{\eps})$ & $\to\infty$ & $6.75$ & $\Theta(\ln\frac{1}{\eps})$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.96\textwidth}
+\scriptsize\noindent
+$^*$Verbatim Theorem~1.3 denominator $250\ln(1/\eps)$ (the proof in~\cite{AKS08} derives $216\ln(6/\eps)$, giving $1381.7$ at $\eps=0.01$ and $1879.1$ at $\eps=0.001$, i.e., $199\times$ and $278\times$ gains). Corollary~\ref{cor:dichotomy} dichotomy denominator $\frac{3}{2}\Crat+\frac{1}{2}\eps^2$ takes values $29.52, 16.43, 13.05, 11.53, 10.40, 10.15\to 10.125=81/8$.\quad
+$^{**}$Here $C_{1/2}(\eps):=\frac{\ln 2}{\ln(1+\eps^2/21)}\eps^2$ ($\eps\in(0,1/2]$, Remark~\ref{rem:fixed-q}, approaching $14.56<15$ as $\eps\to 0^+$); optimizing $(a_1,a_2)$ at fixed $q=\frac{1}{2}$ yields the limit $7.69$.
+\end{minipage}
+\end{table}
+
+Our third theorem gives an independent variational regularization algorithm based on non-convex Box-QP maximization and an envelope integral identity, matching the same sharp constant $C^*=27/4$ while strictly outperforming unweighted peeling on unbalanced bipartite graphs.
+
+\begin{theorem}[Variational Box-QP and Envelope Regularization]\label{thm:qp}
+Fix $0<\gamma_0<a<1$, $\eps\in(0,1]$, $\delta_1>0$, $\delta_2,\delta_r\in(0,1)$, $\eps_0,\eta_{\mathrm{tail}}>0$, and $m_0\ge 2/\gamma_0$ such that
+\[
+  \frac{(1+\delta_r)(1+\delta_1)}{(1-\delta_r)(1-\delta_2)} \le 1+\eps,
+  \qquad
+  \gamma_{\min}:=\left(1-\delta_2-\frac{1}{am_0}\right)a > \gamma_0,
+  \qquad
+  m_0\ge \frac{1}{(c_0')^2}\left(4\ln\frac{1}{c_0'}+\ln\frac{1}{2\eta_{\mathrm{tail}}}\right)
+\]
+(where $c_0':=\gamma_{\min}-\gamma_0>0$), and such that $\tilde{\eps}_0':=\eps_0+\eta_{\mathrm{tail}}$ satisfies
+\begin{equation}\label{eq:qp-cond}
+  \delta_2^2 \ge \left[(1-\delta_2)^2 + \frac{\delta_1+\delta_2}{\delta_1\ln(1/a)}\right]\tilde{\eps}_0' + \frac{1}{a^2 m_0^2}.
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Dense non-asymptotic bound.)} Let $G=(V,E)$ be an $n$-vertex simple graph with $d(G)\ge p>0$, and set $m_{\mathrm{lb}}:=p^{\frac{\ln(1/\gamma_0)}{\ln(1+\eps_0)}}n$. If $m_{\mathrm{lb}}\ge m_0$ and
+  \begin{equation}\label{eq:qp-conc}
+    p(m_{\mathrm{lb}}-1) > \frac{3}{a(1-\delta_2)\delta_r^2}\ln(2n+1),
+  \end{equation}
+  then $G$ contains a $(1+\eps)$-nearly regular induced subgraph $H=G[R]$ with $\delta(H)\ge 1$ and $|R| > (1-\delta_r)(1-\delta_2)\,a\,p^{\frac{\ln(1/\gamma_0)}{\ln(1+\eps_0)}}n$.
+  \item \textup{(Sharp asymptotic constant $27/4$.)} Taking $a=1-\sqrt{\eps}$, $\gamma_0=1-\sqrt{\eps}-2\eps$, $\delta_1=\frac{1}{3}\eps-O(\eps^{3/2})$, $\delta_2=\frac{2}{3}\eps-O(\eps^{3/2})$, and $\delta_r=\eps^{3/2}$ yields $\Cqp(a,c_1)=\frac{\ln(1/a)+1/c_1}{(1-c_1)^2}\to\frac{27}{4}$ as $a\to 1^-$, $c_1=\frac{1}{3}$, giving $f^+(G,1+\eps)\ge (1-\eps)p^{\frac{27/4+O(\sqrt{\eps})}{\eps^2}}n$ for all $n\ge n_0(p,\eps)$.
+  \item \textup{(General graph corollary.)} Combining~\textup{(1)} with Tur\'an's bound at cutoff $p_0=n^{-\alpha_T}$ ($\alpha_T<\frac{\eps^2}{C(\eps)+\eps^2}$) yields, for all $n\ge n_0(\eps)$, $f(n,1+\eps)\ge n^{\frac{4}{27+O(\sqrt{\eps})}\eps^2}$ and the dichotomy $\alpha(G)\ge n^{\frac{8}{81+O(\sqrt{\eps})}\eps^2}$ or $f^+(G,1+\eps)\ge (1-\eps)n^{1/3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{subprop}[Unbalanced Bipartite Separation]\label{prop:bipartite}
+Let $G=K_{n_1,n_2}$ be the complete unbalanced bipartite graph on $n=n_1+n_2$ vertices with parts $A$ ($|A|=n_1=(\frac{1}{2}-\delta)n$) and $B$ ($|B|=n_2=(\frac{1}{2}+\delta)n$), $\delta\in(0,\frac{1}{2})$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $g(1)=\frac{1}{2}-2\delta^2$, $g(\gamma)=\frac{1}{2}$ for all $\gamma\in(0,1-2\delta]$, and the one-sided excess is $\eps_0(G,a)=\frac{4\delta^2}{1-4\delta^2}=\Theta(\delta^2)$ for all $a\le 1-2\delta$.
+  \item For every $\gamma^*\in(0,1-2\delta]$, the Box-QP maximizer sets $w_v=\frac{\gamma^*}{1-2\delta}$ on $A$ and $w_v=\frac{\gamma^*}{1+2\delta}$ on $B$, giving $\beta(\gamma^*)=0$ and exact fractional degree ratio $1$ on mass up to $(1-2\delta)n$ (and Bernoulli-rounded degree ratio $1+O(n^{-1/2})$).
+  \item By contrast, trimming the top $u=\eta' n<n_1$ highest-degree vertices deletes exclusively from the smaller part $A$, producing $K_{n_1-u,n_2}$; subsequent low-degree peeling either halts immediately with degree ratio $\frac{1/2+\delta}{1/2-\delta-\eta'}>1+\frac{4\delta}{1-2\delta}=1+\Theta(\sqrt{\eps_0})$, or removes vertices from $B$ and collapses completely to an independent set.
+\end{enumerate}
+\end{subprop}
+
+Why do both modified AKS and Box-QP hit the same $\eps_0=\Theta(\eps^2)$ barrier? In the graphon framework~\cite{Lov12}, let $W:\Omega\times\Omega\to[0,1]$ be a symmetric measurable kernel on a probability space $(\Omega,\mu)$ ($[0,1]$ or $\T=\R/\Z$ with Lebesgue measure). Set $(Ww)(x):=\int_\Omega W(x,y)w(y)\,dy$, $\langle u,Wv\rangle:=\iint_{\Omega^2}u(x)W(x,y)v(y)\,dx\,dy$,
+\[
+  g_W(\gamma):=\sup_{\substack{w:\Omega\to[0,1]\\\int_\Omega w=\gamma}}\frac{\langle w,Ww\rangle}{\gamma^2},
+  \qquad
+  \eps_0(W,\gamma_0):=\frac{g_W(\gamma_0)-g_W(1)}{g_W(1)}
+  \qquad\bigl(g_W(1)>0,\ \gamma_0\in(0,1)\bigr),
+\]
+and, for $w:\Omega\to[0,1]$ of mass $\alpha=\int_\Omega w\in(0,1)$, set $D_W(w)(x):=\frac{1}{\alpha}(Ww)(x)$, $\Delta D_W(w):=\esssup_{\{w>0\}} D_W(w)-\essinf_{\{w>0\}} D_W(w)$, and $\efrac(W,\alpha):=\inf_{\int_\Omega w=\alpha}\frac{\Delta D_W(w)}{\essinf_{\{w>0\}} D_W(w)}$.
+
+\begin{theorem}[Conditionally Negative-Definite Graphon and Finite-Graph Barriers]\label{thm:barrier}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em]
+  \item \textup{(Elementary $\gamma=1$ interval barrier.)} On $[0,1]^2$, let $K_{\mathrm{reg}}(x,y):=|x-y|-(x^2-x)-(y^2-y)-\frac{2}{3}$, $\sigma_{\mathrm{int}}(x):=\ind_{(1/2,1]}(x)-\ind_{[0,1/2)}(x)$, and $W_{\mathrm{abs},t}(x,y):=\frac{1}{2}+\lambda K_{\mathrm{reg}}(x,y)+t(\sigma_{\mathrm{int}}(x)+\sigma_{\mathrm{int}}(y))$. Whenever $\lambda,t>0$ satisfy $\frac{2}{3}\lambda+2t\le\frac{1}{2}$, we have $W_{\mathrm{abs},t}\in[0,1]$, $g_{W_{\mathrm{abs},t}}(1)=\frac{1}{2}$, and for every $\gamma_0,\alpha\in(0,1)$:
+  \begin{equation}\label{eq:thm4a-cap}
+    \eps_0(W_{\mathrm{abs},t},\gamma_0)\le \frac{16}{3}\sqrt{\frac{2(1-\gamma_0)}{\lambda}}\,t^{3/2}
+  \end{equation}
+  (with equality when $t\le \frac{\lambda}{8(1-\gamma_0)}\min(1,(\frac{1-\gamma_0}{\gamma_0})^2)$), while every measurable $w:[0,1]\to[0,1]$ of mass $\alpha$ obeys $\Delta D_{W_{\mathrm{abs},t}}(w)\ge \min(2\alpha t,\,\frac{\lambda\alpha}{4(1-\alpha)})$. In particular, for $t\le\lambda/8$,
+  \begin{equation}\label{eq:thm4a-lb}
+    \efrac(W_{\mathrm{abs},t},\alpha)\ge \frac{4\alpha t}{1+\eps_0(W_{\mathrm{abs},t},\alpha)}
+    = \Omega\!\left(\alpha\,\lambda^{1/3}(1-\gamma_0)^{-1/3}\,\eps_0(W_{\mathrm{abs},t},\gamma_0)^{2/3}\right).
+  \end{equation}
+  \item \textup{(Periodic Riesz barriers on $\T=\R/\Z$ for all $\gamma\in(0,1]$.)} For $\gamma\in(0,1]$, set $s:=\frac{1+\gamma}{2}\in(\frac{1}{2},1]$, $\sigma(x):=\ind_{(0,1/2)}(x)-\ind_{(1/2,1)}(x)$, and
+  \[
+    G_s(z):=-\sum_{n\in\Z\setminus\{0\}}\frac{e^{2\pi i n z}}{|2\pi n|^{1+\gamma}},
+    \qquad
+    W_{s,t}^{\T}(x,y):=\frac{1}{2}+\lambda G_s(x-y)+t\bigl(\sigma(x)+\sigma(y)\bigr).
+  \]
+  Whenever $\lambda\frac{2\zeta(1+\gamma)}{(2\pi)^{1+\gamma}}+2t\le\frac{1}{2}$, we have $W_{s,t}^{\T}\in[0,1]$ and $g_{W_{s,t}^{\T}}(1)=\frac{1}{2}$. For every $\gamma_0\in(0,1)$ and $t\le t_{\mathrm{cap}}(\gamma,\gamma_0,\lambda):=\frac{\pi(2-\gamma)\lambda}{16\gamma_0 4^{1+\gamma}}$,
+  \begin{equation}\label{eq:thm4b-cap}
+    \eps_0(W_{s,t}^{\T},\gamma_0)\le C_{\eps_0}^{\mathrm{Riesz}}(\gamma,\gamma_0,\lambda)\,t^{\frac{2+\gamma}{1+\gamma}},
+    \qquad
+    C_{\eps_0}^{\mathrm{Riesz}}:=\frac{4(1+\gamma)}{\gamma\gamma_0^{\frac{\gamma}{1+\gamma}}}\left(\frac{16}{\pi(2-\gamma)\lambda}\right)^{\frac{1}{1+\gamma}}.
+  \end{equation}
+  Moreover, there exist explicit closed-form constants $c_{\mathrm{LB}}(\gamma)>0$ and $t_{\mathrm{one}}(\gamma,\lambda)>0$ (with $c_{\mathrm{LB}}(1)=2$, $t_{\mathrm{one}}(1,\lambda)=\lambda/64$, and explicit $\Gamma/\zeta$ formulas for $\gamma\in(0,1)$ in Section~\ref{sec:barrier-riesz}) such that for all $t\le t_{\mathrm{one}}(\gamma,\lambda)$ and all $\alpha\in(0,1)$, every measurable $w:\T\to[0,1]$ of mass $\alpha$ satisfies
+  \begin{equation}\label{eq:thm4b-lb}
+    \Delta D_{W_{s,t}^{\T}}(w) \ge c_{\mathrm{LB}}(\gamma)\,\alpha^{\frac{2}{1+\gamma}}\,t,
+    \qquad
+    \efrac(W_{s,t}^{\T},\alpha) = \Omega_\gamma\!\left(\alpha^{\frac{2}{1+\gamma}}\,\eps_0(W_{s,t}^{\T},\gamma_0)^{\frac{1+\gamma}{2+\gamma}}\right).
+  \end{equation}
+  As $\gamma\to 0^+$, $\frac{1+\gamma}{2+\gamma}\to\frac{1}{2}^+$, ruling out any bound $\efrac=O(\eps_0^{1/2+\delta})$ ($\delta>0$) at constant mass $\alpha=\Omega(1)$.
+  \item \textup{(Finite-graph transfer.)} Let $W$ be $W_{\mathrm{abs},t}$ or $W_{s,t}^{\T}$, fix $\gamma_0,\alpha\in(0,1)$, and let $\Delta_*>0$ be the lower bound from~\textup{(a)} or~\textup{(b)} at mass $\alpha/2$. For every even $n\ge n_0(W,\gamma_0,\alpha)$ (explicit in Section~\ref{sec:finite-transfer}), the cell-averaged $W$-random simple graph $G_n$ on $n$ vertices satisfies simultaneously, with probability at least $1-3e^{-n}$:
+  \textup{(i)}~$|d(G_n)-\frac{1}{2}|\le 4/\sqrt{n}$;
+  \textup{(ii)}~$d(G_n[S])\le \bigl(1+\eps_0(W,\gamma_0)+\frac{24}{\gamma_0\sqrt{n}}\bigr)d(G_n)$ for all $|S|\ge\gamma_0 n$; and
+  \textup{(iii)}~$\frac{\Delta(G_n[S])-\delta(G_n[S])}{\delta(G_n[S])}\ge \frac{\Delta_*}{2(1+\eps_0(W,\alpha))+12/(\alpha^2\sqrt{n})}$ for all $|S|\ge\alpha n$.
+\end{enumerate}
+\end{theorem}
+
+Finally, one might ask whether imposing a \emph{two-sided} density cap (passing whenever density jumps either up or down) could bypass Theorem~\ref{thm:barrier}. Proposition~\ref{prop:osc} shows that naive two-sided subgraph density increment fails to terminate.
+
+\begin{mainprop}[Two-Sided Subgraph Density Increment Oscillation Barrier]\label{prop:osc}
+Let $0<p_-<p_+<1$ satisfy $p_+ + \frac{p_+-p_-}{15}<1$ and $p_- - \frac{p_+-p_-}{15}>0$, and set $\rho_+:=\frac{16p_+-p_-}{15}\in(p_+,1)$ and $\rho_-:=\frac{16p_--p_+}{15}\in(0,p_-)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Infinite $4$-ary fractal graphon.)} Setting $W_\infty:=\rho_+$ on $Q_j:=[0,4^{-j}]^2\setminus[0,4^{-(j+1)}]^2$ for even $j\ge 0$ and $W_\infty:=\rho_-$ for odd $j$, every nested quarter-interval $I_j:=[0,4^{-j}]$ has exact density $4^{2j}\iint_{I_j^2} W_\infty = p_+$ (even $j$) and $p_-$ (odd $j$).
+  \item \textup{(Explicit deterministic finite graphs.)} If $\min(1-\rho_+,\rho_-)\ge \frac{1}{114}$ (or starting from base size $4^{k_0}$ with outer shell $M\ge 1/\min(1-\rho_+,\rho_-)$), then for every $L\ge 1$ there is an explicit simple graph $G_L$ on $4^L$ vertices whose nested quarter-prefixes $V_j:=\{1,\dots,4^{L-j}\}$ satisfy $|d(G_L[V_j])-p_j|\le \frac{1}{2\binom{4^{L-j}}{2}}$ ($p_j=p_+$ for even $j$, $p_-$ for odd $j$). For $(p_-,p_+)=(\frac{1}{3},\frac{1}{2})$, $d(G_L[V_j])\in\{\frac{1}{2},\frac{1}{3}\}$ with zero rounding error; for $p_+=\frac{1}{2}$, $p_-=\frac{1}{2}(1-2\eps_0)$ ($\eps_0\in(0,\frac{1}{4})$), the chain strictly violates the two-sided $\eps_0$-cap at every step for arbitrarily many steps $L-k_0\to\infty$.
+\end{enumerate}
+\end{mainprop}
+
+\paragraph{Lean~4 formal verification and workflow note.}
+The entire deterministic pipeline of Section~\ref{sec:det}---Lemmas~\ref{lem:dens-inc}--\ref{lem:turan}, Theorem~\ref{thm:dense}(a)--(b) (for $\Crat$, $\frac{27}{4}(1+4\eps)$, $20$, and $41$), Theorem~\ref{thm:general}(a) ($n^{\eps^2/100}$), Theorem~\ref{thm:general}(b), and Corollary~\ref{cor:dichotomy}---is formally verified end-to-end in Lean~4 (\texttt{v4.33.1})~\cite{dMU21} with Mathlib (\texttt{v4.33.1})~\cite{Mathlib20} across $2{,}970$ lines with zero \texttt{sorry}, zero custom axioms, and zero build warnings. Table~\ref{tab:lean} lists the audited declarations; \texttt{\#print axioms} confirms every one depends solely on \texttt{[propext, Classical.choice, Quot.sound]}. Proof exploration, refinement, and formalization used an AI-assisted workflow with large language models, with all deterministic main theorems independently machine-checked in Lean~4 + Mathlib and all analytic inequalities and numerical tables audited by standalone Python certification scripts.
+
+\begin{table}[htbp]
+\centering
+\caption{Audited Lean~4 + Mathlib declarations in \texttt{ImprovedAKS} (0 \texttt{sorry}, standard axioms only).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result in Manuscript & Verified Lean~4 Declaration (\texttt{ImprovedAKS.*}) \\
+\midrule
+Mathlib \texttt{SimpleGraph.induce} bridge & \lean{degIn\_eq\_induce\_degree}, \lean{edgeCount\_eq\_induce\_card\_edgeFinset} \\
+Lemmas~\ref{lem:dens-inc}, \ref{lem:reg}(a)--(b), \ref{lem:Crat}, \ref{lem:turan} & \lean{lemma1\_density\_increment}, \lean{lemma2a\_regularize\_exact}, \lean{lemma2b\_regularize\_sharp}, \\
+ & \lean{C\_sharp\_le\_C\_rat}, \lean{tendsto\_C\_rat\_27\_4}, \lean{turan\_indep\_set} \\
+Theorem~\ref{thm:dense}(a)--(b) (Dense) & \lean{theorem1a\_dense\_sharp}, \lean{theorem1b\_dense\_linear\_half}, \\
+ & \lean{theorem1b\_dense\_universal\_half}, \lean{theorem1b\_dense\_universal\_one} \\
+Theorem~\ref{thm:general}(a)--(b) \& Corollary~\ref{cor:dichotomy} & \lean{theorem2a\_general\_universal}, \lean{theorem2b\_general\_sharp}, \lean{corollary2\_1\_dichotomy} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Deterministic Proof of Theorems~\ref{thm:dense} and~\ref{thm:general} (Modified AKS)}\label{sec:det}
+%=============================================================================
+
+For every simple graph $G=(V,E)$ and subset $S\subseteq V$ with $|S|\ge 2$, the two densities satisfy
+\begin{equation}\label{eq:rho-d}
+  \rho(G[S]) = \left(1-\frac{1}{|S|}\right) d(G[S]) \le 1-\frac{1}{|S|} < 1.
+\end{equation}
+Whenever $2\le |W|\le |V|=n$, we have $1-\frac{1}{|W|}\le 1-\frac{1}{n}$, yielding two lossless conversions:
+\textup{(i)}~$\rho(G[W])\ge \rho(G) \implies d(G[W]) = \frac{\rho(G[W])}{1-1/|W|} \ge \frac{\rho(G)}{1-1/n} = d(G)$; and
+\textup{(ii)}~if $\rho(G[W])\ge (1+\eps_0)^k\rho(G)$ and $d(G)\ge p>0$, then $(1+\eps_0)^k(1-\frac{1}{n})p \le \rho(G[W]) \le 1-\frac{1}{|W|}\le 1-\frac{1}{n}$, so dividing by $1-\frac{1}{n}>0$ cancels the finite-size factor identically and gives $(1+\eps_0)^k p\le 1$ (strictly $<1$ if $k\ge 1$). Working internally with $\rho$ removes all $O(1/n)$ conversion losses and renders the density cap as the exact quadratic inequality $e_G(S)\le (|S|/|W|)^2(1+\eps_0)e_G(W)$.
+
+\subsection{Constant-Shrinkage Density Increment}\label{sec:lemma1}
+
+\begin{lemma}[Constant-Shrinkage Density Increment]\label{lem:dens-inc}
+Let $G=(V,E)$ be a simple graph on $n=|V|\ge 2$ vertices with $d(G)\ge p>0$ (hence $e(G)\ge 1$ and $p\in(0,1]$). Let $q\in(0,1)$ and $\eps_0>0$. Then there exist $W\subseteq V$ and $k\in\N$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $|W|\ge 2$, $e_G(W)\ge 1$, $\rho(G[W])\ge (1+\eps_0)^k\rho(G)$ (strictly $>$ if $k\ge 1$), and $d(G[W])\ge d(G)\ge p$;
+  \item $k\le \bigl\lfloor\frac{\ln(1/p)}{\ln(1+\eps_0)}\bigr\rfloor\le \frac{\ln(1/p)}{\ln(1+\eps_0)}$ (strictly $<$ whenever $k\ge 1$), and $|W|\ge q^k n \ge p^{\frac{\ln(1/q)}{\ln(1+\eps_0)}} n$;
+  \item \textup{($\star_\rho$)} for every $S\subseteq W$ with $|S|\ge q|W|$, $\rho(G[S])\le (1+\eps_0)\rho(G[W])$, equivalently $e_G(S)\le \bigl(\frac{|S|}{|W|}\bigr)^2(1+\eps_0)\,e_G(W)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first prove by strong induction on $|W_0|$ that every $W_0\subseteq V$ with $|W_0|\ge 2$ and $e_G(W_0)\ge 1$ contains $W\subseteq W_0$ and $k\in\N$ with $|W|\ge 2$, $e_G(W)\ge 1$, $\rho(G[W])\ge (1+\eps_0)^k\rho(G[W_0])$ (strictly $>$ if $k\ge 1$), $|W|\ge q^k|W_0|$, and $(\star_\rho)$ on $W$. If $(\star_\rho)$ holds on $W_0$, take $W:=W_0$, $k:=0$. Otherwise, choose $U\subseteq W_0$ with $|U|\ge q|W_0|$ and $\rho(G[U])>(1+\eps_0)\rho(G[W_0])$. Since $\rho(G[W_0])>0$ and $\eps_0>0$, we have $e_G(U)\ge 1$ (so $|U|\ge 2$) and $U\neq W_0$ (so $|U|<|W_0|$). Applying the induction hypothesis to $U$ yields $(W,k')$ with $W\subseteq U\subseteq W_0$; setting $k:=k'+1\ge 1$ gives $\rho(G[W])\ge (1+\eps_0)^{k'}\rho(G[U])>(1+\eps_0)^k\rho(G[W_0])$ and $|W|\ge q^{k'}|U|\ge q^k|W_0|$.
+
+Applying this to $W_0=V$ yields $(W,k)$. By conversion~(ii) above, $(1+\eps_0)^k p\le 1$ (strictly $<1$ if $k\ge 1$), so taking logarithms gives $k\le \lfloor\frac{\ln(1/p)}{\ln(1+\eps_0)}\rfloor\le\frac{\ln(1/p)}{\ln(1+\eps_0)}$ (strictly $<$ if $k\ge 1$). Since $q\in(0,1)$, $|W|\ge q^k n \ge q^{\frac{\ln(1/p)}{\ln(1+\eps_0)}} n = p^{\frac{\ln(1/q)}{\ln(1+\eps_0)}} n$. Finally, $d(G[W])\ge d(G)\ge p$ by conversion~(i).
+\end{proof}
+
+\subsection{Retained-\texorpdfstring{$e_1$}{e1} Regularization and Sharp Rational Parameterization}\label{sec:lemma2}
+
+\begin{lemma}[Retained-$e_1$ Regularization]\label{lem:reg}
+Let $G=(V,E)$ be a simple graph on $n=|V|\ge 2$ vertices with $m=e(G)>0$ edges and average degree $\dbar:=2m/n>0$, satisfying $(\star_\rho)$ for $q\in(0,1)$ and $\eps_0>0$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.9em]
+  \item \textup{(Exact integer form.)} Let $u,x,w_0\in\N$ satisfy $1\le u\le n-2$, $1\le x\le n-u-1$, $u+x\ge qn$, $w_0\ge 1$, and $n-u-w_0\ge qn$. Set $\eta':=u/n$, $q':=x/(n-u)$, $w':=w_0/n$, and define
+  \begin{align*}
+    \delta_+ &:= \eps_0 + \frac{1-q'}{2q'}\eta'(1+\eps_0) + \frac{q'}{2(1-q')\eta'}\eps_0 + \frac{1}{2\eta'(n-u-1)},\\
+    \delta_- &:= \eta'(1+\eps_0) + \frac{w'(1+\eps_0)}{2} - \eps_0 + \frac{(\eta')^2(1+\eps_0)}{2q'w'} + \frac{\eps_0}{2(1-q')w'} + \frac{1}{2w'(n-u-1)}.
+  \end{align*}
+  Then for every $\eps>0$ with $\delta_+ + (1+\eps)\delta_-\le \eps$, there exists a nonempty $S^*\subseteq V$ such that $|S^*|\ge n-u-w_0+1 > qn$, every $v\in S^*$ satisfies $(1-\delta_-)\dbar\le \deg_{G[S^*]}(v)\le (1+\delta_+)\dbar$, $\delta(G[S^*]) > \frac{\dbar}{1+\eps} > 0$ (hence $\delta(G[S^*])\ge 1$), and $G[S^*]$ is $(1+\eps)$-nearly regular.
+  \item \textup{(Sharp zero-square-root instantiation, all $\eps\in(0,1]$.)} For any $\eps\in(0,1]$, set
+  \[
+    s:=\frac{1}{1+\eps},\quad
+    \eta:=\frac{2}{9}s\eps,\quad
+    w:=\frac{4}{9}s\eps,\quad
+    \theta:=\frac{2}{3}s\eps,\quad
+    q:=1-\theta=\frac{3+\eps}{3(1+\eps)},\quad
+    \eps_0:=\frac{8}{81}s^3\eps^3.
+  \]
+  If $n\ge 240/\eps^3$ and $G$ satisfies $(\star_\rho)$ with $(q,\eps_0)$, then taking $u:=\lfloor\eta n\rfloor$, $w_0:=\lfloor wn\rfloor$, and $x:=\lfloor q(n-u)\rfloor$ satisfies~\textup{(a)}, yielding $S^*\subseteq V$ such that $G[S^*]$ is $(1+\eps)$-nearly regular, $\delta(G[S^*])>\frac{\dbar}{1+\eps}>0$, and $|S^*|>qn=\bigl(1-\frac{2\eps}{3(1+\eps)}\bigr)n>(1-\eps)n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma~\ref{lem:reg}\textup{(a)}]
+\emph{Step 1 (High-degree set $U$ and retained-$e_1$ double counting).} Choose $U\subseteq V$ of size $|U|=u$ maximizing $\sum_{v\in U}\deg_G(v)$; then $\deg_G(v)\ge \deg_G(y)$ for all $v\in U$ and $y\in V\setminus U$. Set $H:=G[V\setminus U]$, $r:=n-u\ge 2$, and partition the edges of $G$ into $e_1:=e_G(U)$, $e_2:=e_G(U,V\setminus U)$, and $e_3:=e_G(V\setminus U)=e(H)$, so $e_1+e_2+e_3=m$ and $\sum_{v\in U}\deg_G(v)=2e_1+e_2$.
+
+Averaging $e_G(U\cup X)$ over all $\binom{r}{x}\ge 1$ subsets $X\subseteq V\setminus U$ of size $x$: each edge of $U$ lies in all $\binom{r}{x}$ sets; each edge between $U$ and $V\setminus U$ in $\binom{r-1}{x-1}=q'\binom{r}{x}$ sets; and each edge of $V\setminus U$ in $\frac{x(x-1)}{r(r-1)}\binom{r}{x}$ sets (valid for $x=1$ too). Using the exact identity $\frac{x(x-1)}{r(r-1)}=(q')^2-\frac{q'(1-q')}{r-1}$, substituting $e_3=m-e_1-e_2$, and bounding $-\frac{q'(1-q')}{r-1}e_3\ge -\frac{q'(1-q')}{r-1}m$ yields
+\[
+  \frac{1}{\binom{r}{x}}\sum_{\substack{X\subseteq V\setminus U\\ |X|=x}} e_G(U\cup X)
+  = e_1 + q' e_2 + \frac{x(x-1)}{r(r-1)}e_3
+  \ge \bigl(1-(q')^2\bigr)e_1 + q'(1-q')e_2 + (q')^2 m - \frac{q'(1-q')}{r-1}m.
+\]
+On the other hand, $|U\cup X|=u+x\ge qn$ with $\frac{|U\cup X|}{n}=q'+(1-q')\eta'$, so $(\star_\rho)$ bounds each term by $(q'+(1-q')\eta')^2(1+\eps_0)m$. Expanding $(q'+(1-q')\eta')^2(1+\eps_0)$, subtracting $(q')^2 m$, and dividing by $q'(1-q')>0$ (using $\frac{1-(q')^2}{q'(1-q')}=\frac{1+q'}{q'}$) gives the key retained-$e_1$ inequality
+\begin{equation}\label{eq:retained-e1}
+  \frac{1+q'}{q'}e_1 + e_2 \le m\,\Phi,
+  \qquad
+  \Phi := 2\eta'(1+\eps_0)+\frac{1-q'}{q'}(\eta')^2(1+\eps_0)+\frac{q'}{1-q'}\eps_0+\frac{1}{n-u-1}.
+\end{equation}
+
+\emph{Step 2 (Degree upper bound and edge lower bound on $H$).} Since $q'\in(0,1)$, $\frac{1+q'}{q'}>2>1$ and $e_1\ge 0$. Hence every $y\in V\setminus U$ obeys
+\begin{align*}
+  \deg_H(y)&\le \deg_G(y)\le \frac{2e_1+e_2}{u}
+  \le \frac{\frac{1+q'}{q'}e_1+e_2}{\eta' n}
+  \le \frac{\Phi}{2\eta'}\dbar = (1+\delta_+)\dbar,\\
+  e(H) &= m-(e_1+e_2) \ge m-\left(\frac{1+q'}{q'}e_1+e_2\right) \ge m(1-\Phi).
+\end{align*}
+
+\emph{Step 3 (Greedy low-degree peeling and exact algebraic contradiction).} Starting from $S_0:=V\setminus U$, for $t=0,1,\dots,w_0-1$, if there is $v_t\in S_t$ with $\deg_{G[S_t]}(v_t)<(1-\delta_-)\dbar$, set $S_{t+1}:=S_t\setminus\{v_t\}$; otherwise stop and return $S^*:=S_t$. Suppose for contradiction that all $w_0\ge 1$ deletions occur, leaving $S_{w_0}$ of size $n-u-w_0=(1-\eta'-w')n\ge qn$. Summing the deleted degrees (using $w_0\dbar=2w'm$) gives $e_G(S_0)-e_G(S_{w_0}) < w_0(1-\delta_-)\dbar = 2w'(1-\delta_-)m$, hence $e_G(S_{w_0}) > m(1-\Phi-2w'+2\delta_- w')$. Yet $(\star_\rho)$ applied to $S_{w_0}$ gives $e_G(S_{w_0})\le (1-\eta'-w')^2(1+\eps_0)m$. Dividing by $m>0$ yields $1-\Phi-2w'+2\delta_- w'<(1-\eta'-w')^2(1+\eps_0)$, contradicting the exact algebraic identity
+\begin{align*}
+  1-\Phi-2w'+2\delta_- w'
+  &= 1-2\eta'(1+\eps_0)-2w'-\frac{1-q'}{q'}(\eta')^2(1+\eps_0)-\frac{q'}{1-q'}\eps_0-\frac{1}{n-u-1}\\
+  &\quad +\left(\frac{(\eta')^2}{q'}+2\eta'w'+(w')^2\right)(1+\eps_0)+\left(\frac{1}{1-q'}-2w'\right)\eps_0+\frac{1}{n-u-1}\\
+  &= (1-\eta'-w')^2(1+\eps_0).
+\end{align*}
+
+\emph{Step 4 (Termination.)} Thus peeling stops at some $t<w_0$ with $S^*=S_t\subseteq V\setminus U$, giving $|S^*|\ge n-u-w_0+1>qn$ and $(1-\delta_-)\dbar\le \deg_{G[S^*]}(v)\le (1+\delta_+)\dbar$ for every $v\in S^*$. Because every term in $\delta_+$ is strictly positive, $\delta_+>0$, so $\delta_++(1+\eps)\delta_-\le\eps$ implies $(1+\eps)\delta_-<\eps$, i.e., $1-\delta_->\frac{1}{1+\eps}>0$. Hence every $v\in S^*$ has $\deg_{G[S^*]}(v)>\frac{\dbar}{1+\eps}>0$ (so $\delta(G[S^*])\ge 1$), and $1+\delta_+\le (1+\eps)(1-\delta_-)$ gives $\Delta(G[S^*])\le (1+\eps)\delta(G[S^*])$.
+\end{proof}
+
+\emph{Variational origin of $C^*=27/4$ and rational cancellation.} Setting $\eta'\approx a\sqrt{\eps_0}$, $w'\approx b\sqrt{\eps_0}$, and $q'\approx q=1-\theta$ as $\eps\to 0^+$ and $n\to\infty$, the leading $\Theta(\sqrt{\eps_0})$ terms are $\delta_+\sim (\frac{\theta}{2q}a+\frac{q}{2\theta a})\sqrt{\eps_0}$ and $\delta_-\sim (a+\frac{b}{2}+\frac{a^2/q+1/\theta}{2b})\sqrt{\eps_0}$. Minimizing $\delta_-$ over $b>0$ gives $b^*=\sqrt{a^2/q+1/\theta}$; sending $\theta\to 0^+$ with $a=\tilde{a}/\sqrt{\theta}$ gives $\sqrt{\theta}(\delta_++\delta_-)/\sqrt{\eps_0}\to \psi(\tilde{a}):=\frac{1}{2\tilde{a}}+\tilde{a}+\sqrt{\tilde{a}^2+1}$, which is strictly convex and uniquely minimized at $\tilde{a}^*=1/\sqrt{3}$ with $\psi(\tilde{a}^*)=3\sqrt{3}/2$, yielding $C^*=(\psi(\tilde{a}^*))^2=27/4$. At $(\tilde{a}^*,\tilde{b}^*)=(1/\sqrt{3},2/\sqrt{3})$ and $\sqrt{\eps_0}=\frac{2\sqrt{\theta}\eps}{3\sqrt{3}}$, all square roots cancel identically: $\eta=\frac{2}{9}\eps$, $w=\frac{4}{9}\eps$, $\theta=\eta+w=\frac{2}{3}\eps$, $\eps_0=\frac{4}{27}\theta\eps^2$. Scaling by $s=\frac{1}{1+\eps}$ extends the bound to all $\eps\in(0,1]$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:reg}\textup{(b)}]
+Set $\tau:=\frac{\eps}{20}\in(0,\frac{1}{20}]$. For $\eps\in(0,1]$, $s\in[\frac{1}{2},1)$, $s\eps\le\frac{1}{2}$, $\eta\le\frac{1}{9}$, $\theta\le\frac{1}{3}$, $q\in[\frac{2}{3},1)$, $\eta+w=\theta=1-q$, and $\eps_0=\frac{4}{27}s^2\theta\eps^2$.
+
+\emph{Step 1 (Integer conditions.)} Whenever $\tau y\ge 1$, $\lfloor y\rfloor > y-1 \ge (1-\tau)y>0$ (hence $\lfloor y\rfloor\ge 1$):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $\tau\eta n=\frac{\eps^2 n}{90(1+\eps)}\ge \frac{4}{3\eps}>1$, so $u\ge 1$ and $(1-\tau)\eta\le\eta'\le\eta$; $u\le\frac{1}{9}n$ gives $n-u\ge\frac{8}{9}\cdot 240>213>2$, so $1\le u\le n-2$.
+  \item Since $w=2\eta$, $\tau wn>2>1$, so $w_0\ge 1$ and $(1-\tau)w\le w'\le w$; $u+w_0\le(\eta+w)n=(1-q)n$ gives $n-u-w_0\ge qn$.
+  \item $\tau q(n-u)\ge \frac{\eps}{20}\cdot\frac{2}{3}\cdot\frac{8}{9}\cdot\frac{240}{\eps^3}=\frac{64}{9\eps^2}>7>1$, so $x\ge 1$ and $(1-\tau)q\le q'\le q$; since $q<1$, $x\le n-u-1$.
+  \item $(1-q)u>\theta(1-\tau)\eta n\ge \frac{2\eps}{3(1+\eps)}\cdot\frac{19}{20}\cdot\frac{2\eps}{9(1+\eps)}\cdot\frac{240}{\eps^3}=\frac{304}{9(1+\eps)^2\eps}\ge\frac{304}{36}>1$, so $u+x>qn+(1-q)u-1>qn$.
+  \item Since $n\ge 240$, $n-u-1\ge(\frac{8}{9}-\frac{1}{240})n>\frac{5}{6}n\ge\frac{200}{\eps^3}$, so $\frac{1}{n-u-1}\le\frac{\eps^3}{200}$.
+\end{enumerate}
+
+\emph{Step 2 (Seven-term rational verification of $\delta_++(1+\eps)\delta_-\le\eps$.)} From $(1+\eps)^3-8\eps^2=(1-\eps)(1+4\eps-\eps^2)\ge 0$ on $(0,1]$ we obtain $\eps_0=\frac{8\eps^3}{81(1+\eps)^3}\le\frac{\eps}{81}$. Dropping the negative standalone sum $+\eps_0-(1+\eps)\eps_0=-\eps\eps_0<0$ and substituting $\eta'\in[(1-\tau)\eta,\eta]$, $w'\in[(1-\tau)w,w]$, $q'\in[(1-\tau)q,q]$ (so $\frac{1-q'}{q'}\le\frac{\theta+\tau}{(1-\tau)q}$, $\frac{q'}{1-q'}\le\frac{q}{\theta}$, $\frac{1}{1-q'}\le\frac{1}{\theta}$), $\frac{1}{n-u-1}\le\frac{\eps^3}{200}$, and $(1+\eps)s=1$ yields $\frac{\delta_++(1+\eps)\delta_-}{\eps}\le \sum_{i=1}^7 T_i$, where
+\begin{align*}
+  T_1&:=\frac{(\theta+\tau)s(1+\eps_0)}{9(1-\tau)q}, &
+  T_2&:=\frac{qs}{3(1-\tau)}, &
+  T_3&:=\frac{9(1+\eps)\eps}{800(1-\tau)}, &
+  T_4&:=\frac{4}{9}(1+\eps_0),\\
+  T_5&:=\frac{1+\eps_0}{18(1-\tau)^2 q}, &
+  T_6&:=\frac{1}{6(1-\tau)}, &
+  T_7&:=\frac{9(1+\eps)^2\eps}{1600(1-\tau)}.
+\end{align*}
+We bound each $T_i$ on $\eps\in(0,1]$ directly:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $T_1\le\frac{82(43+3\eps)}{729(20-\eps)(3+\eps)(1+\eps)}\eps\le\frac{1}{12}\eps$, since $4\cdot 82(43+3\eps)=14104+984\eps<14580+18711\eps\le 243(60+77\eps+16\eps^2-\eps^3)=243(20-\eps)(3+\eps)(1+\eps)$.
+  \item $1-qs=\frac{5\eps+3\eps^2}{3(1+\eps)^2}\ge\frac{2}{3}\eps$ (as $5+3\eps-2(1+\eps)^2=(1-\eps)(3+2\eps)\ge 0$), so $qs\le 1-\frac{2}{3}\eps\le (1-\frac{3}{5}\eps)(1-\frac{1}{20}\eps)$, giving $T_2\le\frac{1}{3}-\frac{1}{5}\eps$.
+  \item Since $1+\eps\le 2$ and $1-\tau\ge\frac{19}{20}$, $T_3\le\frac{9}{380}\eps<\frac{1}{40}\eps$.
+  \item Since $\eps_0\le\frac{\eps}{81}$, $T_4\le\frac{4}{9}+\frac{4}{729}\eps<\frac{4}{9}+\frac{1}{150}\eps$.
+  \item With $1+\eps_0\le 1+\frac{\eps}{81}$ and $\frac{1}{q}=\frac{3(1+\eps)}{3+\eps}$, $T_5\le\frac{1}{18}+\frac{9}{200}\eps$ follows from $(1+\frac{81}{100}\eps)(3+\eps)(1-\frac{\eps}{20})^2 - 3(1+\eps)(1+\frac{\eps}{81}) = \eps\bigl(\frac{251}{2700}+\eps(\frac{23623}{54000}-\frac{2897}{40000}\eps)+\frac{81}{40000}\eps^3\bigr)>0$.
+  \item $T_6-\frac{1}{6}=\frac{\eps}{6(20-\eps)}\le\frac{\eps}{114}<\frac{1}{100}\eps$.
+  \item Since $(1+\eps)^2\le 4$ and $1-\tau\ge\frac{19}{20}$, $T_7\le\frac{36}{1600(19/20)}\eps=\frac{9}{380}\eps<\frac{1}{40}\eps$.
+\end{enumerate}
+Summing bounds~(1)--(7) yields
+\[
+  \frac{\delta_++(1+\eps)\delta_-}{\eps}
+  \le \left(\frac{1}{3}+\frac{4}{9}+\frac{1}{18}+\frac{1}{6}\right)
+  + \left(\frac{1}{12}-\frac{1}{5}+\frac{1}{40}+\frac{1}{150}+\frac{9}{200}+\frac{1}{100}+\frac{1}{40}\right)\eps
+  = 1-\frac{\eps}{200} < 1.
+\]
+Lemma~\ref{lem:reg}(a) now applies and gives $|S^*|>qn=\bigl(1-\frac{2\eps}{3(1+\eps)}\bigr)n>(1-\eps)n$.
+\end{proof}
+
+\begin{remark}[Fixed-$q=\frac{1}{2}$ specialization]\label{rem:fixed-q}
+For larger $\eps$, fixing $q=\frac{1}{2}$ gives tighter non-asymptotic constants and threshold $n\ge 1000/\eps^2$. Taking $\tau=\frac{1}{40}$, $u=\lfloor a_1\eps n\rfloor$, $w_0=\lfloor a_2\eps n\rfloor$, $x=\lfloor\frac{1}{2}(n-u)\rfloor$, and $\eps_0=a_0\eps^2$ in Lemma~\ref{lem:reg}(a) produces a monotone rational upper bound $B_+(a_1,a_0,\eps)+(1+\eps)B_-(a_1,a_2,a_0,\eps)$ on $(\delta_++(1+\eps)\delta_-)/\eps$. Evaluating at the right endpoint confirms:
+for $\eps\in(0,1]$, $(a_1,a_2,a_0)=(\frac{1}{14},\frac{2}{7},\frac{1}{32})$ gives $B_++2B_-=\frac{2\,229\,581}{2\,271\,360}<0.982<1$ and $\frac{\ln 2}{\ln(1+\eps^2/32)}<\frac{23}{\eps^2}$ (yielding $f^+(G,1+\eps)>\frac{1}{2}p^{23/\eps^2}n$ for $n\ge \frac{1000}{\eps^2}p^{-23/\eps^2}$);
+for $\eps\in(0,1/2]$, $(a_1,a_2,a_0)=(\frac{1}{10},\frac{7}{20},\frac{1}{21})$ gives $B_++\frac{3}{2}B_-=\frac{4\,669\,177}{4\,769\,856}<0.979<1$ and $\frac{\ln 2}{\ln(1+\eps^2/21)}<\frac{15}{\eps^2}$ (yielding $f^+(G,1+\eps)>\frac{1}{2}p^{15/\eps^2}n$ for $n\ge \frac{1000}{\eps^2}p^{-15/\eps^2}$).
+\end{remark}
+
+\subsection{Proofs of Theorem~\ref{thm:dense}, Theorem~\ref{thm:general}, and Corollary~\ref{cor:dichotomy}}\label{sec:main-proofs}
+
+\begin{lemma}[Properties of $\Csharp$ and $\Crat$]\label{lem:Crat}
+For every $\eps\in(0,1]$:
+\textup{(1)}~$\Csharp(\eps)\le \Crat(\eps)$ and $\lim_{\eps\to 0^+}\Csharp(\eps)=\lim_{\eps\to 0^+}\Crat(\eps)=\frac{27}{4}$;
+\textup{(2)}~$\frac{27}{4}<\Crat(\eps)\le 41$ on $(0,1]$; and
+\textup{(3)}~$\Crat(\eps)\le \frac{27}{4}(1+4\eps)\le 20$ on $(0,1/2]$.
+\end{lemma}
+
+\begin{proof}
+Applying $\ln(1+x)\le x$ ($x>-1$) to $x=\frac{\theta}{1-\theta}$ and $x=-\frac{\eps_0}{1+\eps_0}$ gives $\ln(1/q)\le \frac{\theta}{1-\theta}$ and $\ln(1+\eps_0)\ge\frac{\eps_0}{1+\eps_0}$; dividing yields $\Csharp(\eps)\le \frac{\theta}{\eps_0}\frac{1+\eps_0}{1-\theta}\eps^2=\frac{81(1+\eps)^3+8\eps^3}{4(3+\eps)}=\Crat(\eps)$, and $\Csharp(\eps)\to 27/4$ since $\frac{\ln(1/q)}{\theta}\to 1$ and $\frac{\ln(1+\eps_0)}{\eps_0}\to 1$. The polynomial bounds follow directly from
+\begin{alignat*}{2}
+  4(3+\eps)\bigl(\Crat(\eps)-\tfrac{27}{4}\bigr) &= 216\eps+243\eps^2+89\eps^3 > 0, &\hspace{0.5em}
+  4(3+\eps)\bigl(41-\Crat(\eps)\bigr) &= 411-79\eps-243\eps^2-89\eps^3 \ge 0,\\
+  4(3+\eps)\bigl(\tfrac{27}{4}(1+4\eps)-\Crat(\eps)\bigr) &= \eps(108-135\eps-89\eps^2) > 0, &\hspace{0.5em}
+  4(3+\eps)\bigl(20-\Crat(\eps)\bigr) &= 159-163\eps-243\eps^2-89\eps^3 > 0
+\end{alignat*}
+(the top row on $(0,1]$, the bottom row on $(0,1/2]$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+For Part~(a), note $n\ge 240\ge 2$. Apply Lemma~\ref{lem:dens-inc} with $q=\frac{3+\eps}{3(1+\eps)}$ and $\eps_0=\frac{8\eps^3}{81(1+\eps)^3}$ to obtain $W\subseteq V$ with $d(G[W])\ge p$, $e_G(W)\ge 1$, property $(\star_\rho)$ on $W$, and (since $p\le 1$ and $\Csharp(\eps)\le\Crat(\eps)$ by Lemma~\ref{lem:Crat}) $|W|\ge p^{\Csharp(\eps)/\eps^2}n \ge p^{\Crat(\eps)/\eps^2}n \ge 240/\eps^3$. Applying Lemma~\ref{lem:reg}(b) to $G[W]$ yields $S^*\subseteq W$ such that $G[S^*]$ is $(1+\eps)$-nearly regular, $|S^*|>q|W|\ge \bigl(1-\frac{2\eps}{3(1+\eps)}\bigr)p^{\Crat(\eps)/\eps^2}n>(1-\eps)p^{\Crat(\eps)/\eps^2}n$, and
+\[
+  \delta(G[S^*]) > \frac{\dbar(G[W])}{1+\eps} = \frac{(|W|-1)d(G[W])}{1+\eps} \ge \frac{p^{\Crat(\eps)/\eps^2}n-1}{1+\eps}\,p > 0,
+\]
+so $\delta(G[S^*])\ge 1$. Part~(b) follows directly from Part~(a), Lemma~\ref{lem:Crat}(2)--(3), and Remark~\ref{rem:fixed-q}.
+\end{proof}
+
+\begin{lemma}[Deterministic Tur\'an Bound~\cite{Tur41}]\label{lem:turan}
+Every simple graph $G=(V,E)$ on $n\ge 1$ vertices with average degree $\dbar=2e(G)/n$ satisfies $\alpha(G)\ge \frac{n}{\dbar+1}$. Moreover, $f(n,c)\ge 2$ for all $n\ge 2$ and $c\ge 1$.
+\end{lemma}
+
+\begin{proof}
+Strong induction on $n$ proves $\alpha(G)\ge\sum_{v\in V}(\deg_G(v)+1)^{-1}$: deleting a minimum-degree vertex $v$ and its closed neighborhood $N[v]$ removes $\sum_{u\in N[v]}(\deg_G(u)+1)^{-1}\le 1$ without increasing remaining degrees. Cauchy--Schwarz gives $\alpha(G)\ge n^2/\sum_v(\deg_G(v)+1)=n/(\dbar+1)$. For $n\ge 2$, either $e(G)=0$ ($0$-regular on $n$ vertices) or any edge induces $K_2$ ($1$-regular on $2$ vertices).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+For Part~(a), $n=1$ is trivial; assume $n\ge 2$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{$f(n,1+\eps)\ge n^{\eps^2/100}$:} If $n\le 2^{100/\eps^2}$, Lemma~\ref{lem:turan} gives $f(n,1+\eps)\ge 2\ge n^{\eps^2/100}$. If $n>2^{100/\eps^2}$ (so $n^{\eps^2/100}>2$), set $a_T:=\eps^2/50$. If $d(G)<n^{-a_T}$, then $\dbar(G)<n^{1-a_T}$ and Lemma~\ref{lem:turan} yields $\alpha(G)>\frac{n}{n^{1-a_T}+1}\ge \frac{1}{2}n^{\eps^2/50}>n^{\eps^2/100}$. If $d(G)\ge p:=n^{-a_T}$, then by Lemma~\ref{lem:Crat}(2),
+  \[
+    p^{\Crat(\eps)/\eps^2}n \ge p^{41/\eps^2}n = n^{9/50} > 2^{18/\eps^2} > e^{12/\eps^2} \ge \frac{12^3}{6\eps^6} = \frac{288}{\eps^6} \ge \frac{240}{\eps^3}
+  \]
+  (as $18\ln 2>12$ and $e^x\ge x^3/6$ for $x>0$), so Theorem~\ref{thm:dense}(a) gives $|V(G^*)|>\frac{2}{3}n^{9/50}>\frac{1}{2}n^{\eps^2/50}>n^{\eps^2/100}$.
+  \item \emph{Fixed-$q=\frac{1}{2}$ bounds:} The identical split works with $c_0=1/60$, $a_T=\eps^2/30$, $C=23$ on $(0,1]$ ($n^{7/30}>2^{14/\eps^2}\ge 16384/\eps^2>1000/\eps^2$), and with $c_0=1/36$, $a_T=\eps^2/18$, $C=15$ on $(0,1/2]$ ($n^{1/6}>2^{6/\eps^2}=(2^{24})^{1/(4\eps^2)}\ge 4{,}194{,}304/\eps^2>1000/\eps^2$).
+\end{itemize}
+
+For Part~(b), set $a:=\frac{\eps^2}{\Crat(\eps)+\frac{3}{2}\eps^2}$ and $a':=\frac{\eps^2}{\Crat(\eps)+2\eps^2}$, so $n^{\frac{3}{2}a}\ge \frac{240}{\eps^3}\ge 240$. If $d(G)\ge p:=n^{-a}$, then $p^{\Crat(\eps)/\eps^2}n=n^{\frac{3}{2}a}\ge\frac{240}{\eps^3}$, and Theorem~\ref{thm:dense}(a) gives $|V(G^*)|>\frac{2}{3}n^{\frac{3}{2}a}\ge (\frac{2}{3}\cdot 240^{1/3})n^a>4n^a>n^{a'}$. If $d(G)<n^{-a}$, Lemma~\ref{lem:turan} yields $\alpha(G)>\frac{n^a}{1+n^{-(1-a)}}$. To conclude $\alpha(G)\ge n^{a'}$, it suffices that $n^{a-a'}\ge 1+(a-a')\ln n\ge 1+n^{-(1-a)}$, i.e., $n^{1-a}(a-a')\ln n\ge 1$. Since $\Crat(\eps)\in(\frac{27}{4},41]$, we have $a\le\frac{4}{33}<\frac{1}{2}$, $\ln n\ge \frac{2}{3a}\ln 240>\frac{10}{3a}$, so $\frac{1}{2}\ln n>\frac{5\cdot(27/4)}{3\eps^2}>\frac{11}{\eps^2}$ and $n^{1-a}>n^{1/2}=e^{\frac{1}{2}\ln n}>\frac{121}{2\eps^4}>\frac{60}{\eps^2}$; meanwhile $(a-a')\ln n = \frac{a\eps^2}{2(\Crat(\eps)+2\eps^2)}\ln n\ge \frac{a\eps^2}{86}\cdot\frac{10}{3a}=\frac{5\eps^2}{129}$. Multiplying gives $n^{1-a}(a-a')\ln n>\frac{300}{129}>1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:dichotomy}]
+Set $a_d:=\frac{2\eps^2}{3\Crat(\eps)}$ and $a'_d:=\frac{2\eps^2}{3\Crat(\eps)+\eps^2}$. If $d(G)\ge p:=n^{-a_d}$, then $p^{\Crat(\eps)/\eps^2}n=n^{1/3}\ge\frac{240}{\eps^3}$, and Theorem~\ref{thm:dense}(a) yields~(2). If $d(G)<n^{-a_d}$, then $a_d<\frac{8}{81}<\frac{1}{3}$, so $n^{1-a_d}>n^{2/3}\ge (\frac{240}{\eps^3})^2=\frac{57600}{\eps^6}$, $a_d-a'_d=\frac{2\eps^4}{3\Crat(3\Crat+\eps^2)}\ge\frac{\eps^4}{7626}$, and $\ln n\ge 3\ln 240>15$. Thus $n^{1-a_d}(a_d-a'_d)\ln n>\frac{57600\cdot 15}{7626\eps^2}>113>1$, so Lemma~\ref{lem:turan} gives $\alpha(G)>n^{a'_d}$, yielding~(1).
+\end{proof}
+
+%=============================================================================
+\section{Variational Box-QP and Envelope Regularization}\label{sec:qp}
+%=============================================================================
+
+We now prove Theorem~\ref{thm:qp} and Proposition~\ref{prop:bipartite}, constructing a fractional vertex weighting $w^*\in[0,1]^m$ maximizing $\frac{1}{2}w^\top A w$ at a mass $\gamma^* m$ selected by an envelope integral identity, trimming and peeling in weighted form, and rounding via Bernoulli sampling.
+
+\subsection{Proof of Theorem~\ref{thm:qp} (Steps 1--4)}\label{sec:qp-proof}
+
+\paragraph{Step 1: Density increment and exact Bernoulli upper bound.}
+Initialize $G_0:=G$. While the current induced subgraph $G_i$ on $n_i$ vertices contains $U\subseteq V(G_i)$ with $|U|\ge \gamma_0 n_i$ and $d(G_i[U])>(1+\eps_0)d(G_i)$, set $G_{i+1}:=G_i[U]$. After $k$ steps, $1\ge d(G_k)\ge (1+\eps_0)^k p$ (strictly $>$ if $k\ge 1$), so $k\le\lfloor\frac{\ln(1/p)}{\ln(1+\eps_0)}\rfloor$, and the terminal graph $G'=G_k=(V',E')$ has $m=|V'|\ge \gamma_0^k n\ge m_{\mathrm{lb}}\ge m_0\ge 2/\gamma_0$ (so $\gamma_0 n_i\ge 2$ at every step), adjacency matrix $A\in\{0,1\}^{m\times m}$ ($A_{vv}=0$), and density $p':=d(G')\ge p>0$ (hence $e(G')\ge 1$). By termination, $G'$ obeys
+\begin{equation}\label{eq:qp-cap}
+  \forall U\subseteq V'\text{ with }|U|\ge\gamma_0 m,\qquad 2e(G'[U])\le (1+\eps_0)p'\,|U|(|U|-1).
+\end{equation}
+For $\gamma\in(0,1]$, define $\mathcal{F}(\gamma):=\{w\in[0,1]^m:\sum_{v=1}^m w_v=\gamma m\}$, $H(\gamma):=\max_{w\in\mathcal{F}(\gamma)}\frac{1}{2}w^\top A w$, and $g(\gamma):=\frac{2H(\gamma)}{(\gamma m)^2}=\max_{w\in\mathcal{F}(\gamma)}\frac{w^\top A w}{(\gamma m)^2}$. At $\gamma=1$, $\mathcal{F}(1)=\{\mathbf{1}\}$, so $g(1)=\frac{2e(G')}{m^2}=\bigl(1-\frac{1}{m}\bigr)p'>0$.
+
+\begin{lemma}[Exact Bernoulli Upper Bound]\label{lem:qp-bern}
+For every $\gamma\in(\gamma_0,1]$ and $w\in\mathcal{F}(\gamma)$,
+\begin{equation}\label{eq:qp-bern}
+  \frac{w^\top A w}{(\gamma m)^2}\le (1+\eps_0)g(1) + \left(\frac{\gamma_0}{\gamma}\right)^2 e^{-2(\gamma-\gamma_0)^2 m}.
+\end{equation}
+Consequently, for every $\gamma\in[\gamma_{\min},1]$, $g(\gamma)/g(1)\le 1+\eps_0+\frac{m^2}{2}e^{-2(c_0')^2 m}\le 1+\tilde{\eps}_0'$.
+\end{lemma}
+
+\begin{proof}
+Set $W:=\gamma m$, draw independent $X_v\sim\mathrm{Bernoulli}(w_v)$, and let $X:=\{v:X_v=1\}$, $S:=|X|=\sum_v X_v$. Since $A_{vv}=0$, $\E[2e(G'[X])]=w^\top A w$. Splitting on $\{S\ge\gamma_0 m\}$ (via~\eqref{eq:qp-cap}) and $\{S<\gamma_0 m\}$ (where $2e(G'[X])\le S(S-1)<(\gamma_0 m)^2$) gives $2e(G'[X])\le (1+\eps_0)p' S(S-1) + \ind_{\{S<\gamma_0 m\}}(\gamma_0 m)^2$. Computing $\E[S(S-1)]$ identically and applying Cauchy--Schwarz cancels the $1-1/m$ factor with zero loss:
+\[
+  \E[S(S-1)] = W^2+\sum_{v=1}^m w_v(1-w_v)-W = W^2-\sum_{v=1}^m w_v^2 \le \left(1-\frac{1}{m}\right)W^2,
+\]
+so $(1+\eps_0)p'\E[S(S-1)]\le (1+\eps_0)g(1)W^2$. By Hoeffding's inequality~\cite{Hoe63}, $\Prob(S<\gamma_0 m)\le e^{-2(\gamma-\gamma_0)^2 m}$, yielding~\eqref{eq:qp-bern}. Since $g(1)\ge 2/m^2$ and $\gamma_0/\gamma<1$, the relative tail on $[\gamma_{\min},1]$ is at most $\frac{m^2}{2}e^{-2(c_0')^2 m}$. Using $2\ln u < u$ ($u>0$) at $u=(c_0')^2 m$ gives $2\ln m < (c_0')^2 m + 4\ln(1/c_0')$, so $m\ge m_0$ implies $2(c_0')^2 m-2\ln m > \ln(1/(2\eta_{\mathrm{tail}}))$, i.e., $\frac{m^2}{2}e^{-2(c_0')^2 m}<\eta_{\mathrm{tail}}$.
+\end{proof}
+
+\paragraph{Step 2: Non-convex KKT and the elementary envelope identity.}
+Because $A$ is indefinite, maximizing $\frac{1}{2}w^\top A w$ on $\mathcal{F}(\gamma)$ is non-convex and may admit multiple global maximizers. We derive its regularity and KKT structure directly from first principles.
+
+\begin{lemma}[Non-Convex KKT and Envelope Identity]\label{lem:qp-kkt}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $g(\gamma)$ is non-increasing on $(0,1]$, with $g(\gamma)\ge g(1)>0$.
+  \item For all $0\le\gamma_1\le\gamma_2\le 1$, $0\le H(\gamma_2)-H(\gamma_1)\le m(m-1)(\gamma_2-\gamma_1)$. Thus $H$ is $m(m-1)$-Lipschitz on $[0,1]$, and $\ln g$ is Lipschitz (hence absolutely continuous) on $[a,1]$.
+  \item Let $\mathcal{D}\subset(a,1)\setminus\frac{1}{m}\Z$ be the full-measure set where $H'(\gamma)$ exists. For every $\gamma\in\mathcal{D}$ and every global maximizer $w^*\in\mathcal{F}(\gamma)$, set $\lambda(\gamma):=\frac{1}{m}H'(\gamma)$ and $\mu(\gamma):=\frac{(w^*)^\top A w^*}{\gamma m}=\gamma m g(\gamma)$. Then $w^*$ has an interior coordinate $v_0$ ($0<w^*_{v_0}<1$), and for every $v\in V'$:
+  \begin{equation}\label{eq:qp-kkt}
+    (Aw^*)_v\ge\lambda(\gamma)\ \text{if }w^*_v>0,\qquad
+    (Aw^*)_v=\lambda(\gamma)\ \text{if }0<w^*_v<1,\qquad
+    (Aw^*)_v\le\lambda(\gamma)\ \text{if }w^*_v<1.
+  \end{equation}
+  In particular, $0\le\lambda(\gamma)\le\mu(\gamma)$ and $\beta(\gamma):=\frac{\mu(\gamma)-\lambda(\gamma)}{\mu(\gamma)}\in[0,1]$.
+  \item We have the exact envelope integral identity
+  \begin{equation}\label{eq:qp-env}
+    \int_a^1\frac{\beta(\gamma)}{\gamma}\,d\gamma = \frac{1}{2}\ln\frac{g(a)}{g(1)}.
+  \end{equation}
+  Hence there exist $\gamma^*\in\mathcal{D}$ and a global maximizer $w^*\in\mathcal{F}(\gamma^*)$ obeying~\eqref{eq:qp-kkt} with $\beta^*:=\beta(\gamma^*)\le \frac{\ln(g(a)/g(1))}{2\ln(1/a)}\le \frac{\tilde{\eps}_0'}{2\ln(1/a)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Scaling a maximizer $w^{(2)}\in\mathcal{F}(\gamma_2)$ to $w^{(1)}:=\frac{\gamma_1}{\gamma_2}w^{(2)}\in\mathcal{F}(\gamma_1)$ ($\gamma_1<\gamma_2$) gives $g(\gamma_1)\ge g(\gamma_2)$.
+
+(2) For $\gamma_1<\gamma_2$ (the case $\gamma_1=\gamma_2$ being trivial), adding $u^+:=\frac{\gamma_2-\gamma_1}{1-\gamma_1}(\mathbf{1}-w^{(1)})\ge 0$ to a maximizer $w^{(1)}\in\mathcal{F}(\gamma_1)$ stays in $\mathcal{F}(\gamma_2)$ and yields $H(\gamma_2)\ge H(\gamma_1)$ (as $A\ge 0$). Subtracting $u^-:=(1-\frac{\gamma_1}{\gamma_2})w^{(2)}\ge 0$ from a maximizer $w^{(2)}\in\mathcal{F}(\gamma_2)$ stays in $\mathcal{F}(\gamma_1)$ with $\sum_v u^-_v=(\gamma_2-\gamma_1)m$, giving $H(\gamma_2)-H(\gamma_1)\le (u^-)^\top A w^{(2)}-\frac{1}{2}(u^-)^\top A u^-\le (m-1)\sum_v u^-_v=m(m-1)(\gamma_2-\gamma_1)$. On $[a,1]$, $H(\gamma)\ge\frac{1}{2}a^2 m^2 g(1)>0$, so $\ln g(\gamma)=\ln(2H(\gamma))-2\ln(\gamma m)$ is Lipschitz, hence differentiable a.e.\ by Rademacher's theorem; since $\frac{1}{m}\Z$ is finite, $|[a,1]\setminus\mathcal{D}|=0$.
+
+(3) Fix $\gamma\in\mathcal{D}$ and any global maximizer $w^*\in\mathcal{F}(\gamma)$. Since $\sum_v w^*_v=\gamma m\notin\Z$, $w^*$ cannot be $\{0,1\}$-valued, so some $v_0\in V'$ has $0<w^*_{v_0}<1$. For $|h|\le\min(w^*_{v_0},1-w^*_{v_0})/m$, $w(h):=w^*+(hm)e_{v_0}\in\mathcal{F}(\gamma+h)$. Because $A_{v_0 v_0}=0$, the $h^2$ term vanishes identically: $H(\gamma+h)\ge \frac{1}{2}w(h)^\top A w(h)=H(\gamma)+hm(Aw^*)_{v_0}$. Dividing by $h>0$ and $h<0$ and letting $h\to 0$ gives $(Aw^*)_{v_0}=\frac{1}{m}H'(\gamma)=\lambda(\gamma)$ for every interior coordinate of every global maximizer. If $w^*_v>0$ and $v\neq v_0$, then for small $t>0$ the vector $w^*-te_v+te_{v_0}\in\mathcal{F}(\gamma)$ obeys $0\ge t((Aw^*)_{v_0}-(Aw^*)_v)-t^2 A_{vv_0}$; letting $t\downarrow 0$ forces $(Aw^*)_v\ge\lambda(\gamma)$. The case $w^*_v<1$ is symmetric. Monotonicity of $H$ gives $\lambda(\gamma)\ge 0$, and summing $w^*_v(Aw^*)_v\ge w^*_v\lambda(\gamma)$ gives $\mu(\gamma)\ge\lambda(\gamma)$.
+
+(4) At every $\gamma\in\mathcal{D}$, $\frac{d}{d\gamma}(-\ln g(\gamma))=\frac{2}{\gamma}-\frac{H'(\gamma)}{H(\gamma)}=\frac{2}{\gamma}-\frac{m\lambda(\gamma)}{\frac{1}{2}\gamma m\mu(\gamma)}=\frac{2\beta(\gamma)}{\gamma}$. Integrating over $[a,1]$ by the Fundamental Theorem of Calculus proves~\eqref{eq:qp-env}. Since $\int_a^1\frac{d\gamma}{\gamma}=\ln(1/a)$, there exists $\gamma^*\in\mathcal{D}$ with $\beta(\gamma^*)\le\frac{\ln(g(a)/g(1))}{2\ln(1/a)}\le\frac{\tilde{\eps}_0'}{2\ln(1/a)}$ by Lemma~\ref{lem:qp-bern} (since $a>\gamma_{\min}$ and $\ln(1+x)\le x$).
+\end{proof}
+
+\paragraph{Step 3: Exact trim, telescoping peeling, and linear $\eta'$ cancellation.}
+Fix $(\gamma^*,w^*)$ from Lemma~\ref{lem:qp-kkt}(4), and set $W^*:=\gamma^* m>am$, $V_0:=\supp(w^*)$, $\mu^*:=\mu(\gamma^*)$, $\lambda^*:=(1-\beta^*)\mu^*$, $\beta:=\beta^*$, and $g^*:=g(\gamma^*)=\mu^*/W^*\ge g(1)$. Define the high-degree trim $B:=\{v\in V_0:(Aw^*)_v>(1+\delta_1)\mu^*\}$, $V_1:=V_0\setminus B$, $w_B:=w^*\ind_B$, $w_{V_1}:=w^*\ind_{V_1}$, and $\eta':=w^*(B)/W^*$. By~\eqref{eq:qp-kkt}, $(Aw^*)_v-\lambda^*\ge 0$ on $V_0$ and $>(\delta_1+\beta)\mu^*$ on $B$, so Markov's inequality yields
+\begin{equation}\label{eq:qp-markov}
+  (\delta_1+\beta)\mu^* w^*(B) \le \sum_{v\in V_0}w^*_v\bigl((Aw^*)_v-\lambda^*\bigr)=\beta\mu^* W^*
+  \implies \eta'\le \frac{\beta}{\delta_1+\beta}.
+\end{equation}
+Using $w_B^\top A w_B\ge 0$ and $(Aw^*)_v\ge(1-\beta)\mu^*$ on $V_1$, the edge weight lost in trimming $B$ obeys
+\begin{equation}\label{eq:qp-trim}
+  (w^*)^\top A w^* - w_{V_1}^\top A w_{V_1}
+  \le 2 w_B^\top A w^*
+  = 2\left[(w^*)^\top A w^* - \sum_{v\in V_1}w^*_v(Aw^*)_v\right]
+  \le 2\bigl(\eta'+\beta(1-\eta')\bigr)W^*\mu^*.
+\end{equation}
+
+Next, peel low-degree vertices sequentially from $S_0:=V_1$: while there exists $v_i\in S_i$ with $(Aw_{S_i})_{v_i}<(1-\delta_2)\mu^*$ ($w_{S_i}:=w^*\ind_{S_i}$), set $S_{i+1}:=S_i\setminus\{v_i\}$. Because $A_{v_i v_i}=0$, each step removes $2w^*_{v_i}(Aw_{S_i})_{v_i}$, telescoping after $r\ge 1$ steps ($T_r:=\{v_0,\dots,v_{r-1}\}$, $\tau_r:=w^*(T_r)/W^*$, $s_r:=\eta'+\tau_r$) to
+\begin{equation}\label{eq:qp-peel}
+  w_{V_1}^\top A w_{V_1}-w_{S_r}^\top A w_{S_r} = 2\sum_{i=0}^{r-1}w^*_{v_i}(Aw_{S_i})_{v_i} < 2(1-\delta_2)\tau_r W^*\mu^*.
+\end{equation}
+
+From~\eqref{eq:qp-cond} and Lemma~\ref{lem:qp-kkt}(4), $\delta_2^2 > \frac{\delta_1+\delta_2}{\delta_1\ln(1/a)}\tilde{\eps}_0'\ge 2\beta\frac{\delta_1+\delta_2}{\delta_1}\ge 2\beta\frac{\delta_1+\delta_2}{\delta_1+\beta}$. Since $\beta\mapsto 2\beta\frac{\delta_1+\delta_2}{\delta_1+\beta}$ is strictly increasing with value $2\delta_2>\delta_2^2$ at $\beta=\delta_2$, we have $\beta<\delta_2$ and $\eta'\le\frac{\beta}{\delta_1+\beta}<\frac{\delta_2}{2}<\delta_2$.
+
+Suppose for contradiction that peeling does not stop before $s_r\ge\delta_2$, and let $r\ge 1$ be the first index with $s:=s_r\ge\delta_2$ ($S:=S_r$, $W_S:=(1-s)W^*$). Since $s_{r-1}<\delta_2$ and $w^*_{v_{r-1}}\le 1$, we have $\delta_2\le s < \delta_2+\frac{1}{W^*}<\delta_2+\frac{1}{am_0}$ and $(s-\delta_2)^2<\frac{1}{a^2 m_0^2}$ (and $1-s>1-\delta_2-\frac{1}{am_0}=\frac{\gamma_{\min}}{a}>0$). Combining~\eqref{eq:qp-trim} and~\eqref{eq:qp-peel} with $\tau=s-\eta'$, dividing by $W_S^2=(1-s)^2(W^*)^2$, and expanding $(1-s)^2=1-2s+s^2$, the linear $-2\eta'$ and $-2\tau$ terms cancel identically:
+\[
+  \frac{w_S^\top A w_S}{W_S^2} > \left(1 + \frac{2\delta_2 s - s^2 - 2(\delta_2-\beta)\eta' - 2\beta}{(1-s)^2}\right)g^*.
+\]
+Using $2\delta_2 s - s^2 = \delta_2^2-(s-\delta_2)^2 > \delta_2^2-\frac{1}{a^2 m_0^2}$, $2(\delta_2-\beta)\eta'+2\beta \le 2\beta\frac{\delta_1+\delta_2}{\delta_1+\beta} \le \frac{\delta_1+\delta_2}{\delta_1\ln(1/a)}\tilde{\eps}_0'$ (via $\delta_2>\beta$ and~\eqref{eq:qp-markov}), and $0<(1-s)^2\le(1-\delta_2)^2$ together with~\eqref{eq:qp-cond} gives $\frac{w_S^\top A w_S}{W_S^2}>(1+\tilde{\eps}_0')g^*\ge(1+\tilde{\eps}_0')g(1)$. Yet $\gamma_S:=W_S/m=(1-s)\gamma^*>\gamma_{\min}>\gamma_0$, so Lemma~\ref{lem:qp-bern} gives $\frac{w_S^\top A w_S}{W_S^2}\le g(\gamma_S)\le (1+\tilde{\eps}_0')g(1)$, a contradiction. Hence peeling halts with $s<\delta_2$, producing $w_S\in[0,1]^m$ on $S\subseteq V_1$ with $W_S>(1-\delta_2)am$ and $(1-\delta_2)\mu^*\le (Aw_S)_v\le (1+\delta_1)\mu^*$ for all $v\in S$.
+
+\paragraph{Step 4: Bernoulli rounding and sharp $27/4$ optimization.}
+Include each $v\in S$ in $R\subseteq S$ independently with probability $w_v:=(w_S)_v$ ($Z_v\sim\mathrm{Bernoulli}(w_v)$). Recall the standard Chernoff bounds~\cite{AS00} for independent $[0,1]$-valued sums with mean $\mu>0$ and $\delta_r\in(0,1]$: $\Prob(Y\le(1-\delta_r)\mu)\le e^{-\frac{\delta_r^2}{2}\mu}$ and $\Prob(Y\ge(1+\delta_r)\mu)\le e^{-\frac{\delta_r^2}{3}\mu}$ (for the $1/3$ constant, $f(x):=(1+x)\ln(1+x)-x-x^2/3$ satisfies $f(0)=0$ and $f'(x)=\ln(1+x)-\frac{2}{3}x\ge 0$ on $[0,1]$ by concavity, since $f'(0)=0$ and $f'(1)=\ln 2-\frac{2}{3}>0$).
+
+Because $A_{vv}=0$, $\deg_{G'[R]}(v)=\sum_{u\in S\setminus\{v\}}A_{vu}Z_u$ is independent of $Z_v$, so conditioned on $\{v\in R\}$ it has mean $d_v:=(Aw_S)_v\in[d_{\min},(1+\delta_1)\mu^*]$, where $d_{\min}:=(1-\delta_2)\mu^*\le (1-\delta_2)W^*<W_S$. By a union bound weighted by $\Prob(v\in R)=w_v$,
+\begin{align*}
+  \Prob\!\bigl(|R|\le (1-\delta_r)W_S \text{ or } \exists v\in R:\deg_{G'[R]}(v)\notin[(1-\delta_r)d_v,(1+\delta_r)d_v]\bigr)
+  &\le e^{-\frac{\delta_r^2}{2}W_S}+\sum_{v\in S}2w_v e^{-\frac{\delta_r^2}{3}d_{\min}}\\
+  &\le (2n+1)e^{-\frac{\delta_r^2}{3}d_{\min}}.
+\end{align*}
+Since $d_{\min}\ge a(1-\delta_2)(m_{\mathrm{lb}}-1)p$, condition~\eqref{eq:qp-conc} makes this strictly less than $1$, yielding $R\subseteq S$ with $|R|>(1-\delta_r)(1-\delta_2)am_{\mathrm{lb}}$, $\delta(G'[R])\ge (1-\delta_r)d_{\min}>0$, and $\Delta(G'[R])/\delta(G'[R])\le \frac{(1+\delta_r)(1+\delta_1)}{(1-\delta_r)(1-\delta_2)}\le 1+\eps$, proving Part~(1).
+
+For Part~(2), set $\delta_1=c_1\tilde{\eps}$, $\delta_2=(1-c_1)\tilde{\eps}$, $\delta_r=\eps^{3/2}$, $\tilde{\eps}=\eps-O(\eps^{3/2})$. Letting $\eps\to 0^+$, $\gamma_0\to a^-$, and $m_0\to\infty$ in~\eqref{eq:qp-cond} gives $\eps_0\sim \frac{(1-c_1)^2\eps^2}{1+1/(c_1\ln(1/a))}$, hence $\Cqp(a,c_1)=\frac{\ln(1/a)+1/c_1}{(1-c_1)^2}\to\frac{1}{c_1(1-c_1)^2}$ as $a\to 1^-$, uniquely minimized at $c_1=\frac{1}{3}$ with value $27/4$. Taking $a=1-\sqrt{\eps}$ and $\gamma_0=1-\sqrt{\eps}-2\eps$ keeps $\gamma_{\min}-\gamma_0=\Omega(\eps)$ and $\ln(1/\gamma_0)/\ln(1/a)=1+O(\sqrt{\eps})$, giving $C(\eps)=\frac{27}{4}(1+O(\sqrt{\eps}))$. Part~(3) follows directly from Part~(1) and Lemma~\ref{lem:turan} at cutoff $p_0=n^{-\alpha_T}$, since $p_0(m_{\mathrm{lb}}-1)\ge \frac{1}{2}n^{1-\alpha_T(1+C/\eps^2)}\gg \delta_r^{-2}\ln(2n+1)$ whenever $\alpha_T<\frac{\eps^2}{C+\eps^2}$. \hfill\qedsymbol
+
+\subsection{Proof of Proposition~\ref{prop:bipartite} (Unbalanced Bipartite Separation)}
+
+\begin{proof}[Proof of Proposition~\ref{prop:bipartite}]
+For $G=K_{n_1,n_2}$ with $n_1=(\frac{1}{2}-\delta)n$ and $n_2=(\frac{1}{2}+\delta)n$, $g(1)=\frac{2n_1 n_2}{n^2}=\frac{1}{2}-2\delta^2$. Any $w\in\mathcal{F}(\gamma)$ with total masses $x\le n_1$ on $A$ and $y\le n_2$ on $B$ ($x+y=\gamma n$) has $w^\top A w = 2xy\le \frac{1}{2}(\gamma n)^2$, with equality iff $x=y=\frac{1}{2}\gamma n\le n_1$, i.e., $\gamma\le 1-2\delta$. Hence $g(\gamma)=\frac{1}{2}$ on $(0,1-2\delta]$ and $\eps_0(G,a)=\frac{4\delta^2}{1-4\delta^2}$, proving~(1). Assigning $w^*_v=\frac{\gamma^*}{1-2\delta}$ on $A$ and $w^*_v=\frac{\gamma^*}{1+2\delta}$ on $B$ attains $g(\gamma^*)=\frac{1}{2}$ with $(Aw^*)_v=\frac{1}{2}\gamma^* n$ everywhere, giving $\beta(\gamma^*)=0$ and exact fractional degree ratio $1$, proving~(2).
+
+Conversely, every vertex in the \emph{smaller} part $A$ has the \emph{larger} degree $n_2>n_1$. Trimming the top $u=\eta' n<n_1$ highest-degree vertices deletes solely from $A$, producing $K_{n_1-u,n_2}$. Subsequent low-degree peeling with threshold $\tau$ either stops immediately if $n_1-u\ge\tau$ with ratio $\frac{n_2}{n_1-u}=\frac{1/2+\delta}{1/2-\delta-\eta'}>1+\frac{4\delta}{1-2\delta}$, or deletes from $B$ if $n_1-u<\tau$, leaving every remaining vertex in $B$ at degree $n_1-u<\tau$ until $B$ empties completely.
+\end{proof}
+
+Table~\ref{tab:bipartite} illustrates this separation numerically at $n=200$ ($u=\lceil 0.5\sqrt{\eps_0}\,n\rceil$).
+
+\begin{table}[htbp]
+\centering
+\caption{Box-QP vs.\ unweighted high-trim + low-peel on $K_{(1/2-\delta)n,(1/2+\delta)n}$ ($n=200$, $u=\lceil 0.5\sqrt{\eps_0}\,n\rceil$).}
+\label{tab:bipartite}
+\footnotesize
+\begin{tabular}{@{}rrrrrrc@{}}
+\toprule
+$\delta$ & Exact $\eps_0$ & Box-QP Mass & Box-QP Frac.\ $R$ & Box-QP Bern.\ $R$ & Unweighted Output & $1+\frac{4\delta}{1-2\delta}$ \\
+\midrule
+$0.05$ & $0.0101$ & $0.897\,n$ & $1.000000$ & $1.0000$ & $k=189,\ R=1.3924$ & $1.2222$ \\
+$0.10$ & $0.0417$ & $0.797\,n$ & $1.000000$ & $1.0000$ & $k=179,\ R=2.0339$ & $1.5000$ \\
+$0.15$ & $0.0989$ & $0.698\,n$ & $1.000000$ & $1.0000$ & $k=168,\ R=3.4211$ & $1.8571$ \\
+$0.20$ & $0.1905$ & $0.598\,n$ & $1.000000$ & $1.0000$ & $k=156,\ R=8.7500$ & $2.3333$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Barriers to Breaking \texorpdfstring{$\eps^2$}{eps squared}}\label{sec:barriers}
+%=============================================================================
+
+We now prove Theorem~\ref{thm:barrier}(a)--(c) and Proposition~\ref{prop:osc}.
+
+\subsection{Proof of Theorem~\ref{thm:barrier}(a): The \texorpdfstring{$\gamma=1$}{gamma=1} Interval Barrier}\label{sec:barrier-int}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}\textup{(a)}]
+\emph{Step 1 (Range and regularity.)} For $x\in[0,1]$, $\int_0^1 |x-y|\,dy = x^2-x+\frac{1}{2}$ and $\int_0^1(y^2-y)\,dy=-\frac{1}{6}$, so $\int_0^1 K_{\mathrm{reg}}(x,y)\,dy=0$. For $0\le x\le y\le 1$, $K_{\mathrm{reg}}(x,y) = (y-x)-(x^2-x)-(y^2-y)-\frac{2}{3} = \frac{1}{3}-x^2-(1-y)^2\in[-\frac{2}{3},\frac{1}{3}]$. Since $|\sigma_{\mathrm{int}}(x)+\sigma_{\mathrm{int}}(y)|\le 2$, $\frac{2}{3}\lambda+2t\le\frac{1}{2}$ ensures $W_{\mathrm{abs},t}\in[0,1]$, and $\int_0^1\sigma_{\mathrm{int}}=0$ gives $g_{W_{\mathrm{abs},t}}(1)=\frac{1}{2}$.
+
+\emph{Step 2 (Exact integration by parts and $\eps_0$ cap.)} For $u\in L^\infty([0,1])$ with $\int_0^1 u=0$, let $U(x):=\int_0^x u(y)\,dy$ (Lipschitz, $U(0)=U(1)=0$, $U'=u$ a.e.). Integrating by parts on $[0,x]$ and $[x,1]$ yields $\int_0^x(x-y)U'=\int_0^x U$ and $\int_x^1(y-x)U'=-\int_x^1 U$, so $F(x):=(K_{\mathrm{reg}}u)(x) = 2\int_0^x U - \int_0^1 U - \int_0^1(y^2-y)u(y)\,dy\in C^1([0,1])$ with $F'(x)=2U(x)$ everywhere. A second integration by parts gives
+\[
+  \langle u,K_{\mathrm{reg}}u\rangle = \int_0^1 U' F = -\int_0^1 U F' = -2\int_0^1 U(x)^2\,dx,
+  \qquad
+  \int_0^1 \sigma_{\mathrm{int}} u = -2U(\tfrac{1}{2}).
+\]
+For $w:[0,1]\to[0,1]$ of mass $\gamma\in[\gamma_0,1]$, set $u:=\frac{w}{\gamma}-1\in[-1,M_\gamma]$ ($M_\gamma:=\frac{1-\gamma}{\gamma}$) and $h:=-U(\frac{1}{2})$, so $\frac{\langle w,W_{\mathrm{abs},t}w\rangle}{\gamma^2}-\frac{1}{2} = -2\lambda\int_0^1 U^2 + 4th$. If $h\le 0$, this is $\le 0$. If $h>0$: on $[0,\frac{1}{2}]$, $U'\ge -1$ a.e.\ and $U(0)=0$ give $h\le\frac{1}{2}$ and $-U(x)\ge(h-(\frac{1}{2}-x))_+$, so $\int_0^{1/2}U^2\ge\frac{1}{3}h^3$; on $[\frac{1}{2},1]$, $U'\le M_\gamma$ a.e.\ and $U(1)=0$ give $h\le\frac{1}{2}M_\gamma$ and $-U(x)\ge(h-M_\gamma(x-\frac{1}{2}))_+$, so $\int_{1/2}^1 U^2\ge \frac{h^3}{3M_\gamma}$. Summing yields $\int_0^1 U^2\ge \frac{h^3}{3(1-\gamma)}$, hence
+\[
+  \frac{\langle w,W_{\mathrm{abs},t}w\rangle}{\gamma^2}-\frac{1}{2}
+  \le \max_{h\ge 0}\left(4th-\frac{2\lambda}{3(1-\gamma)}h^3\right)
+  = \frac{8}{3}\sqrt{\frac{2(1-\gamma)}{\lambda}}\,t^{3/2},
+\]
+attained at $h_*=\sqrt{2(1-\gamma)t/\lambda}$. Dividing by $g_W(1)=\frac{1}{2}$ gives~\eqref{eq:thm4a-cap}, with equality at $\gamma=\gamma_0$ via $u_*=-\ind_{[\frac{1}{2}-h_*,\frac{1}{2})}+M_{\gamma_0}\ind_{(\frac{1}{2},\frac{1}{2}+h_*/M_{\gamma_0}]}$ whenever $h_*\le\frac{1}{2}\min(1,M_{\gamma_0})$.
+
+\emph{Step 3 (Unconditional degree-spread lower bound.)} For $w:[0,1]\to[0,1]$ of mass $\alpha\in(0,1)$, set $u:=\frac{w}{\alpha}-1\in[-1,M]$ ($M:=\frac{1-\alpha}{\alpha}$), $U(x):=\int_0^x u$, $F:=K_{\mathrm{reg}}u\in C^1([0,1])$, and $D(x):=D_{W_{\mathrm{abs},t}}(w)(x)=C_0+t\sigma_{\mathrm{int}}(x)+\lambda F(x)$ ($C_0:=\frac{1}{2}-2tU(\frac{1}{2})$). Let $E:=\{w>0\}$, and let $S_L\subseteq[0,\frac{1}{2}]$ and $S_R\subseteq[\frac{1}{2},1]$ be the closed essential supports of $E\cap[0,\frac{1}{2})$ and $E\cap(\frac{1}{2},1]$. Setting $D_\pm(x):=C_0\pm t+\lambda F(x)$, continuity gives $D_{\inf}\le D_-(x)\le D_{\sup}$ on $S_L$ and $D_{\inf}\le D_+(x)\le D_{\sup}$ on $S_R$.
+
+\emph{Case~1 ($S_L=\emptyset$ or $S_R=\emptyset$):} By $x\mapsto 1-x$, assume $S_L=\emptyset$, so $w=0$ a.e.\ on $[0,\frac{1}{2})$. Let $x_R:=\min S_R\in[\frac{1}{2},1]$; then $U(x_R)=-x_R\le-\frac{1}{2}$. Since $U(1)=0$, $x_2:=\inf\{x>x_R:U(x)=0\}\in(x_R,1]$ satisfies $U<0$ on $[x_R,x_2)$ and $U(x_2)=0$; moreover $x_2\in S_R$ because $\int_{x_2-\delta}^{x_2} u = -U(x_2-\delta)>0$ forces $|E\cap(x_2-\delta,x_2)|>0$ for every small $\delta>0$. On $(x_R,x_2)$, $-U>0$ and $U'\le M$ a.e., so $M(-U)\ge (-U)U'$ a.e.\ (even where $U'<0$). Hence
+\[
+  \Delta D \ge D_+(x_R)-D_+(x_2) = 2\lambda\int_{x_R}^{x_2}(-U(x))\,dx
+  \ge \frac{2\lambda}{M}\int_{x_R}^{x_2}(-U(x))U'(x)\,dx
+  = \frac{\lambda U(x_R)^2}{M} \ge \frac{\lambda\alpha}{4(1-\alpha)}.
+\]
+
+\emph{Case~2 ($S_L\neq\emptyset$ and $S_R\neq\emptyset$):} Set $x_L:=\max S_L\in[0,\frac{1}{2}]$ and $x_R:=\min S_R\in[\frac{1}{2},1]$. Since $w=0$ a.e.\ on $(x_L,x_R)$, $U'=-1$ a.e.\ on $(x_L,x_R)$. Writing $a:=U(x_L)$ and $b:=U(x_R)=a-(x_R-x_L)\le a$, integrating $F'=2U$ across $[x_L,x_R]$ gives $D_+(x_R)-D_-(x_L) = 2t + 2\lambda\int_{x_L}^{x_R}U = 2t + \lambda(a^2-b^2)$. If $b\ge 0$, then $a\ge b\ge 0$ yields $\Delta D\ge 2t>2\alpha t$. If $b<0$, the identical Case~1 argument finds $x_2\in(x_R,1]\cap S_R$ with $\Delta D\ge \lambda b^2/M$; combining $M\Delta D\ge\lambda b^2$ with $\Delta D\ge 2t-\lambda b^2$ cancels $\lambda b^2$ and gives $(1+M)\Delta D\ge 2t$, i.e., $\Delta D\ge 2\alpha t$.
+
+Thus $\Delta D\ge\min(2\alpha t,\frac{\lambda\alpha}{4(1-\alpha)})$, which equals $2\alpha t$ for $t\le\lambda/8$. Dividing by $D_{\inf}\le g_{W_{\mathrm{abs},t}}(\alpha)\le \frac{1}{2}(1+\eps_0(W_{\mathrm{abs},t},\alpha))$ proves~\eqref{eq:thm4a-lb}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:barrier}(b): Periodic Riesz Barriers on \texorpdfstring{$\T=\R/\Z$}{T=R/Z}}\label{sec:barrier-riesz}
+
+On $\T=\R/\Z$, $\sigma(x)=\ind_{(0,1/2)}(x)-\ind_{(1/2,1)}(x)$ has Fourier coefficients $\widehat{\sigma}(n)=\frac{2}{\pi i n}$ ($n$ odd) and $0$ ($n$ even). For $\gamma\in(0,1)$ and $s=\frac{1+\gamma}{2}\in(\frac{1}{2},1)$, define the closed-form positive constants
+\begin{align*}
+  c_s &:= \frac{2^{2s}s\,\Gamma(s+\frac{1}{2})}{\sqrt{\pi}\,\Gamma(1-s)}, &
+  \kappa_s &:= \frac{\sqrt{\pi}}{2^{2s}\Gamma(1+s)\Gamma(\frac{1}{2}+s)}, &
+  \Lambda_s &:= 1+\frac{c_s\kappa_s}{s\,2^{2s}},\\
+  \widetilde{\kappa}_s &:= \frac{\kappa_s}{\Lambda_s}, &
+  K_1(s) &:= (1-2^{-s})\frac{c_s\widetilde{\kappa}_s}{s\,2^{1+3s}}, &
+  C_M(s) &:= \max\!\bigl(1,\tfrac{1}{2}K_1(s)4^s\bigr),\\
+  c_{\mathrm{gap}}(s) &:= \frac{\widetilde{\kappa}_s K_1(s)^2}{4C_M(s)}, &
+  A_\gamma &:= \frac{(1-s)2^{2-2s}\Gamma(\frac{3}{2}-s)}{\sqrt{\pi}\,\Gamma(s)}, &
+  B_\gamma &:= 2A_\gamma\!\left(2^{2-\gamma}+\frac{2^{1-\gamma}}{1-\gamma}\right),
+\end{align*}
+along with $\Delta G_s := \frac{2(2-2^{-\gamma})\zeta(1+\gamma)}{(2\pi)^{1+\gamma}}$, $L_\gamma:=\max\bigl\{(\frac{4\cdot 3^\gamma}{\gamma(1-\gamma)}+\frac{4}{1-\gamma})A_\gamma + 7B_\gamma 4^{\gamma-1},\,4^{1+\gamma}\Delta G_s\bigr\}$, $\Gamma_\gamma:=\bigl(\frac{1+\gamma}{\gamma}\bigr)^{\frac{\gamma}{1+\gamma}}\bigl(\frac{L_\gamma}{c_{\mathrm{gap}}(s)}\bigr)^{\frac{1}{1+\gamma}}$, $c_{\mathrm{LB}}(\gamma):=\frac{2}{1+\Gamma_\gamma}$, and $t_{\mathrm{one}}(\gamma,\lambda):=\frac{\lambda c_{\mathrm{gap}}(s)(1+\Gamma_\gamma)}{2^{2+\gamma}}$.
+
+\begin{remark}[Even-mode degeneracy of plain $d_\T$ at $\gamma=1$]\label{rem:circle-anomaly}
+Consider the circle distance kernel $K_\gamma^\T(x,y):=d_\T(x,y)^\gamma-\frac{2^{-\gamma}}{\gamma+1}$, where $d_\T(x,y):=\min(|x-y|,1-|x-y|)$. Integrating by parts gives $\widehat{k}_\gamma(n)=-\frac{2\gamma}{(2\pi|n|)^{1+\gamma}}\int_0^{\pi|n|}u^{\gamma-1}\sin u\,du$, which is strictly negative for all $n\neq 0$ when $\gamma\in(0,1)$, but vanishes identically on all even modes at $\gamma=1$ ($\widehat{k}_1(2m)=0$, reflecting $d_\T(x,y)+d_\T(x,y+\frac{1}{2})\equiv\frac{1}{2}$). Consequently, at $\gamma=1$, $K_1^\T$ fails to be a barrier: for any $\alpha\in(0,1)$ and $g_0\in(0,\frac{1-\alpha}{4})$ with $w_0:=\frac{\alpha}{1-4g_0}$, $\Delta w:=\min(w_0,1-w_0)$, and $\eta:=-g_0+\sqrt{g_0^2+\frac{\alpha t}{2\lambda\Delta w}}$ (for small $t$ with $\eta<\frac{1}{4}-g_0$), the explicit two-spike weighting taking $w_0+\Delta w$ on $[g_0,g_0+\eta]\cup[\frac{1}{2}-g_0-\eta,\frac{1}{2}-g_0]$, $w_0-\Delta w$ on the half-shifted intervals, $w_0$ on the remaining interior of $[g_0,\frac{1}{2}-g_0]\cup[\frac{1}{2}+g_0,1-g_0]$, and $0$ on the four gaps cancels the tilt identically on the interior and achieves
+\[
+  \Delta D = \frac{4\lambda\Delta w}{\alpha}\eta^2 \le \frac{\alpha}{4\lambda\Delta w g_0^2}t^2 = O\!\left(\frac{\alpha t^2}{\lambda}\right) = o(t^{3/2}) = o(\eps_0).
+\]
+The periodic Riesz kernel $G_s$ avoids this degeneracy because $\widehat{G_s}(n)=-|2\pi n|^{-(1+\gamma)}<0$ for every $n\neq 0$ across all $\gamma\in(0,1]$, reducing at $\gamma=1$ to the periodic Bernoulli kernel $G_1(z)=\frac{1}{2}d_\T(0,z)-\frac{1}{2}d_\T(0,z)^2-\frac{1}{12}$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}\textup{(b)}]
+\emph{Step 1 (Exact concavity, range, and $C^{1,\gamma}$ regularity of $G_s$.)} By the Mellin identity $|2\pi n|^{-2s}=\frac{1}{\Gamma(s)}\int_0^\infty\tau^{s-1}e^{-4\pi^2 n^2\tau}\,d\tau$ and Poisson summation,
+\[
+  G_s(z) = -\frac{1}{\Gamma(s)}\int_0^\infty\tau^{s-1}\bigl(\theta_3(z,\tau)-1\bigr)\,d\tau,
+  \qquad
+  \theta_3(z,\tau):=\sum_{n\in\Z}e^{-4\pi^2 n^2\tau+2\pi i n z}=\frac{1}{\sqrt{4\pi\tau}}\sum_{m\in\Z}e^{-\frac{(z+m)^2}{4\tau}}.
+\]
+For $z\in(0,1)$, differentiating twice in $z$ and using $\partial_z^2\theta_3=\partial_\tau\theta_3$ yields $G_1''(z)=-\int_0^\infty\partial_\tau(\theta_3-1)\,d\tau=-1$ at $s=1$, while for $s\in(\frac{1}{2},1)$ integrating by parts in $\tau$ (boundary terms vanish at $0^+$ and $\infty$) and substituting $v=(z+m)^2/(4\tau)$ gives
+\begin{equation}\label{eq:Gs-concave}
+  G_s''(z) = -\frac{1-s}{\Gamma(s)}\int_0^\infty\tau^{s-2}\theta_3(z,\tau)\,d\tau
+  = -A_\gamma\sum_{m\in\Z}\frac{1}{|z+m|^{2-\gamma}} < 0 \qquad (\forall z\in(0,1)).
+\end{equation}
+Thus $G_s$ is even, continuous, strictly concave on $(0,1)$, and increases on $[0,\frac{1}{2}]$ from $G_s(0)=-\frac{2\zeta(1+\gamma)}{(2\pi)^{1+\gamma}}$ to $G_s(\frac{1}{2})=\frac{2(1-2^{-\gamma})\zeta(1+\gamma)}{(2\pi)^{1+\gamma}}<|G_s(0)|$. Hence $\lambda|G_s(0)|+2t\le\frac{1}{2}$ ensures $W_{s,t}^\T\in[0,1]$ and $g_{W_{s,t}^\T}(1)=\frac{1}{2}$. For all $\gamma\in(0,1]$, setting $\Delta G_s:=G_s(\frac{1}{2})-G_s(0)=\frac{2(2-2^{-\gamma})\zeta(1+\gamma)}{(2\pi)^{1+\gamma}}$, evenness and monotonicity of $G_s$ on $[0,\frac{1}{2}]$ give $\int_{-1/2}^{1/2}|G_s'|=2\Delta G_s$, so for any $w:\T\to[0,1]$ of mass $\alpha$ and $u=\frac{w}{\alpha}-1$, $F:=G_s*u=\frac{1}{\alpha}G_s*w\in C^1(\T)$ obeys $\|F'\|_\infty\le \frac{2\Delta G_s}{\alpha}$.
+
+For $\gamma\in(0,1)$ and $z\in(0,\frac{1}{2}]$,~\eqref{eq:Gs-concave} gives $|G_s''(z)|\le A_\gamma z^{\gamma-2}+B_\gamma$, whence $0\le G_s'(z)\le \frac{A_\gamma}{1-\gamma}z^{\gamma-1}+\frac{1}{2}B_\gamma$ by integrating to $\frac{1}{2}$ (where $G_s'(\frac{1}{2})=0$). For $h\in(0,\frac{1}{4}]$, splitting $\int_{-1/2}^{1/2}|G_s'(z+h)-G_s'(z)|\,dz$ into $|z|\le 2h$ (bounded by $4\int_0^{3h}G_s'$) and $2h<|z|\le\frac{1}{2}$ (bounded by $h(A_\gamma(|z|/2)^{\gamma-2}+B_\gamma)$) yields $\le L_\gamma h^\gamma$; for $h\in(\frac{1}{4},\frac{1}{2}]$, it is at most $4\Delta G_s\le 4^{1+\gamma}\Delta G_s h^\gamma\le L_\gamma h^\gamma$. Hence $F=G_s*u$ satisfies
+\begin{equation}\label{eq:Gs-holder}
+  |F'(x_1)-F'(x_2)|\le \frac{L_\gamma}{\alpha}d_\T(x_1,x_2)^\gamma \quad(\forall x_1,x_2\in\T,\ \gamma\in(0,1)),
+  \qquad
+  \|F'\|_\infty\le \frac{2\Delta G_s}{\alpha} \quad(\forall\gamma\in(0,1]).
+\end{equation}
+
+\emph{Step 2 (Five-line trapezoid proof of~\eqref{eq:thm4b-cap}.)} Let $w:\T\to[0,1]$ have mass $\gamma_w\in[\gamma_0,1]$ and $u:=\frac{w}{\gamma_w}-1\in[-1,M_0]$ ($M_0:=\frac{1-\gamma_0}{\gamma_0}$). For $\delta\in(0,\frac{1}{4}]$, set $\sigma_\delta:=\sigma*\frac{1}{2\delta}\ind_{[-\delta,\delta]}$. Then $\int_\T(\sigma-\sigma_\delta)_+=\int_\T(\sigma-\sigma_\delta)_-=\delta$, so $\langle\sigma-\sigma_\delta,u\rangle\le(1+M_0)\delta=\delta/\gamma_0$. Since $\widehat{\sigma_\delta}(n)=\widehat{\sigma}(n)\frac{\sin(2\pi n\delta)}{2\pi n\delta}$ vanishes on even $n$, Parseval and completing the square mode-by-mode give
+\begin{align*}
+  \frac{\langle w,W_{s,t}^\T w\rangle}{\gamma_w^2}-\frac{1}{2}
+  &= 2t\langle\sigma-\sigma_\delta,u\rangle + \sum_{n\neq 0}\!\left(-\lambda|2\pi n|^{-(1+\gamma)}|\widehat{u}(n)|^2 + 2t\,\mathrm{Re}\bigl(\overline{\widehat{\sigma_\delta}(n)}\widehat{u}(n)\bigr)\right)\\
+  &\le \frac{2t\delta}{\gamma_0} + \frac{8(2\pi)^{1+\gamma}t^2}{\pi^2\lambda}\sum_{\substack{n\ge 1\\ n\text{ odd}}} n^{\gamma-1}\frac{\sin^2(2\pi n\delta)}{(2\pi n\delta)^2}.
+\end{align*}
+Set $h(x):=x^{\gamma-1}\min(1,(2\pi\delta x)^{-2})$ and $N:=(2\pi\delta)^{-1}\ge\frac{2}{\pi}$. Since $h$ is non-increasing on $(0,\infty)$, $h(2k+1)\le\frac{1}{2}\int_{2k-1}^{2k+1}h$ for $k\ge 1$, and $h(1)\le\int_0^1 h$ (if $N\ge 1$, $h\ge 1=h(1)$ on $(0,1)$; if $N<1$, $\int_0^1 h\ge N^\gamma/\gamma>N^2=h(1)$). Thus $\sum_{n\ge 1\text{ odd}}h(n)\le \int_0^\infty h(x)\,dx = \int_0^N x^{\gamma-1}\,dx + N^2\int_N^\infty x^{\gamma-3}\,dx = \frac{2}{\gamma(2-\gamma)}(2\pi\delta)^{-\gamma}$. Substituting gives $\frac{\langle w,W_{s,t}^\T w\rangle}{\gamma_w^2}-\frac{1}{2}\le \frac{2t}{\gamma_0}\delta + \frac{32}{\pi\gamma(2-\gamma)\lambda}t^2\delta^{-\gamma}$. Minimizing at $\delta_*=(\frac{16\gamma_0 t}{\pi(2-\gamma)\lambda})^{\frac{1}{1+\gamma}}\le\frac{1}{4}$ (for $t\le t_{\mathrm{cap}}$) and dividing by $g_W(1)=\frac{1}{2}$ proves~\eqref{eq:thm4b-cap}.
+
+\emph{Step 3 (Fractional Laplacian and Pure Fractional Gap Lemma.)} For $f\in C^2(\T)$ and $s\in(\frac{1}{2},1)$, the periodic fractional Laplacian $(-\Delta_\T)^s f(x):=\sum_{n\neq 0}|2\pi n|^{2s}\widehat{f}(n)e^{2\pi i n x}$ has the singular-integral form
+\[
+  (-\Delta_\T)^s f(x) = c_s\,\mathrm{P.V.}\int_\T\bigl(f(x)-f(y)\bigr)\Phi_s(x-y)\,dy,
+  \qquad
+  \Phi_s(z):=\sum_{m\in\Z}|z+m|^{-(1+2s)} > 0.
+\]
+Fix measurable $w:\T\to[0,1]$ of mass $\alpha\in(0,1)$, $u:=\frac{w}{\alpha}-1\in[-1,M]$ ($M:=\frac{1-\alpha}{\alpha}$), $F:=G_s*u\in C^1(\T)$, $D:=C_0+t\sigma+\lambda F$, $\eta:=\Delta D/\lambda$, and $\theta:=2t/\lambda$. Let $\rho_\epsilon\in C^\infty(\T)$ be a standard non-negative mollifier supported in $(-\epsilon,\epsilon)$, and set $F_\epsilon:=F*\rho_\epsilon$, $u_\epsilon:=u*\rho_\epsilon$, $H_\epsilon:=F_\epsilon-\min_\T F_\epsilon\ge 0$, and $H:=F-\min_\T F\ge 0$. Then $(-\Delta_\T)^s F_\epsilon=-u_\epsilon\in[-M,1]$ classically everywhere, and on any open arc $(a,b)\subset\T\setminus S$ (where $S=S_+\cup S_-$ is the closed essential support of $w$, split into $S_+\subseteq[0,\frac{1}{2}]$ and $S_-\subseteq[\frac{1}{2},1]$), $(-\Delta_\T)^s H_\epsilon\equiv +1$ on $(a+\epsilon,b-\epsilon)$. Thus no global minimum of $H_\epsilon$ can lie in $(a+\epsilon,b-\epsilon)$ (where $(-\Delta_\T)^s H_\epsilon\le 0$ contradicts $+1$); sending $\epsilon\downarrow 0$ yields $\min_\T F=\min_S F$, i.e., $\min_S H=0$.
+
+\begin{lemma}[Pure Fractional Gap Lemma]\label{lem:gap}
+For $\gamma\in(0,1)$, if $(a,b)\subseteq\T\setminus S$ is an open arc of length $d=b-a\in(0,\frac{1}{2}]$ with $H(a)\le\eta$, then $\eta\ge c_{\mathrm{gap}}(s)\,\alpha\,d^{1+\gamma}$.
+\end{lemma}
+
+\begin{proof}
+By Getoor's exact fractional torsion formula on $\R$~\cite{Get61}, on any interval $(a',b')$ of length $d'=2r\le\frac{1}{2}$, $H_1(x):=\kappa_s((x-a')(b'-x))_+^s$ satisfies $(-\Delta_\R)^s H_1\equiv 1$ on $(a',b')$. Because $H_1\ge 0$ is supported on $(a',b')$ of length $d'\le\frac{1}{2}$, its $1$-periodic extension $H_1^{\mathrm{per}}$ obeys $H_1^{\mathrm{per}}\ge H_1$ on $\R$, so on $(a',b')$,
+\[
+  (-\Delta_\T)^s H_1(x)-(-\Delta_\R)^s H_1(x)
+  = -c_s\sum_{m\neq 0}\int_\T\frac{H_1(y)}{|x-y+m|^{1+2s}}\,dy \le 0 < \frac{c_s\kappa_s}{s\,2^{2s}}.
+\]
+Hence $\widetilde{H}_{1,\epsilon}(x):=\widetilde{\kappa}_s((x-(a+\epsilon))((b-\epsilon)-x))_+^s$ satisfies $(-\Delta_\T)^s\widetilde{H}_{1,\epsilon}\le \frac{1}{\Lambda_s} < 1 = (-\Delta_\T)^s H_\epsilon$ on $(a+\epsilon,b-\epsilon)$ and $\widetilde{H}_{1,\epsilon}=0\le H_\epsilon$ outside. The classical maximum principle gives $H_\epsilon\ge \widetilde{H}_{1,\epsilon}$, and letting $\epsilon\downarrow 0$ yields
+\begin{equation}\label{eq:gap-floor}
+  H(x) \ge \widetilde{\kappa}_s\bigl((x-a)(b-x)\bigr)_+^s \qquad (\forall x\in\T).
+\end{equation}
+
+Next, fix $\ell\in(0,\frac{d}{4}]$ and $\delta_1>0$, set $\eta_\epsilon:=\eta+2\|F_\epsilon-F\|_\infty+\delta_1$ ($H_\epsilon(a)<\eta_\epsilon$), and define the Getoor touching bump $\psi(x):=\eta_\epsilon(1-(\frac{x-a}{\ell})^2)_+^s$. Since $H_\epsilon-\psi\ge 0$ outside $(a-\ell,a+\ell)$ and $(H_\epsilon-\psi)(a)<0$, $H_\epsilon-\psi$ attains its global minimum at an interior point $x_*\in(a-\ell,a+\ell)$, where both functions are $C^\infty$. Dropping non-positive integrand terms outside $U:=(a+\ell,a+\frac{d}{2})$ (where $\psi\equiv 0$) gives
+\[
+  (-\Delta_\T)^s H_\epsilon(x_*)-(-\Delta_\T)^s\psi(x_*) \le -c_s\int_{a+\ell}^{a+d/2} H_\epsilon(y)\Phi_s(x_*-y)\,dy.
+\]
+On the left, $(-\Delta_\T)^s H_\epsilon(x_*)\ge -M$ and the same periodic comparison gives $(-\Delta_\T)^s\psi(x_*)\le \frac{\eta_\epsilon}{\kappa_s\ell^{2s}} < \frac{\eta_\epsilon}{\widetilde{\kappa}_s\ell^{2s}}$. On the right, for $y=a+z\in U$, $0<y-x_*\le z+\ell\le 2z$, so $\Phi_s(x_*-y)\ge(2z)^{-(1+2s)}$. Sending $\epsilon\downarrow 0$, then $\delta_1\downarrow 0$, and substituting~\eqref{eq:gap-floor} (with $b-y\ge\frac{d}{2}$ on $U$) yields
+\[
+  M+\frac{\eta}{\widetilde{\kappa}_s\ell^{2s}}
+  \ge \frac{c_s\widetilde{\kappa}_s}{2^{1+3s}}d^s\int_\ell^{d/2} z^{-1-s}\,dz
+  = \frac{c_s\widetilde{\kappa}_s}{s\,2^{1+3s}}d^s\bigl(\ell^{-s}-(d/2)^{-s}\bigr)
+  \ge K_1(s)\left(\frac{d}{\ell}\right)^s
+\]
+(as $\ell\le d/4$). Setting $M_1:=\max(M,\frac{1}{2}K_1(s)4^s)\le C_M(s)/\alpha$ and $\ell:=(\frac{K_1(s)}{2M_1})^{1/s}d\le\frac{d}{4}$ makes $K_1(s)(d/\ell)^s=2M_1\ge M_1+M$, giving $\frac{\eta}{\widetilde{\kappa}_s\ell^{2s}}\ge M_1$ and thus $\eta\ge \frac{\widetilde{\kappa}_s K_1(s)^2}{4M_1}d^{1+\gamma}\ge c_{\mathrm{gap}}(s)\alpha d^{1+\gamma}$.
+\end{proof}
+
+\emph{Step 4 (Completion of~\eqref{eq:thm4b-lb}.)}
+\emph{Case~1 ($S_+=\emptyset$ or $S_-=\emptyset$):} Assume $S_-=\emptyset$, so $w=0$ a.e.\ on $(\frac{1}{2},1)$ and $H\in[0,\eta]$ on $S_+$. Let $(a,b)\supseteq(\frac{1}{2},1)$ be the maximal open arc of $\T\setminus S$ containing $(\frac{1}{2},1)$; then $a,b\in S_+$ satisfy $H(a),H(b)\in[0,\eta]$ and $d:=b-a\ge\frac{1}{2}$. For $\gamma\in(0,1)$, Lemma~\ref{lem:gap} on $(a,a+\frac{1}{2})$ gives $\Delta D=\lambda\eta\ge \lambda c_{\mathrm{gap}}(s)2^{-(1+\gamma)}\alpha\ge c_{\mathrm{LB}}(\gamma)\alpha^{\frac{2}{1+\gamma}}t$ whenever $t\le t_{\mathrm{one}}(\gamma,\lambda)$. At $\gamma=1$, $H''=u\in[-1,M]$ a.e.\ on $\T$ and $H''=-1$ on $(a,b)$, so $H'(a)=\frac{H(b)-H(a)}{d}+\frac{d}{2}$ and $-H'(b)=\frac{H(a)-H(b)}{d}+\frac{d}{2}$, whence $\max(H'(a),-H'(b))\ge\frac{d}{2}\ge\frac{1}{4}$. If $H'(a)\ge\frac{1}{4}$, integrating $H''\le M$ backward from $a$ to the nearest zero $x_2\in[a-1,a)$ of $H'$ (where $H'>0$ on $(x_2,a)$) gives $\eta\ge H(a)-H(x_2)=\int_{x_2}^a H'\ge \frac{1}{M}\int_{x_2}^a H'H''=\frac{H'(a)^2}{2M}\ge\frac{1}{32M}$; if $-H'(b)\ge\frac{1}{4}$, integrating forward from $b$ to the nearest zero $x_3\in(b,b+1]$ of $H'$ (where $-H'>0$, so $M(-H')\ge(-H')H''$) gives $\eta\ge H(b)-H(x_3)\ge\frac{H'(b)^2}{2M}\ge\frac{1}{32M}$. Hence $\Delta D=\lambda\eta\ge\frac{\lambda\alpha}{32}\ge 2\alpha t$ for all $t\le\lambda/64$.
+
+\emph{Case~2 ($S_+\neq\emptyset$ and $S_-\neq\emptyset$):} If $\Delta D\ge 2t$,~\eqref{eq:thm4b-lb} holds since $c_{\mathrm{LB}}(\gamma)\le 2$. Assume $\eta<\theta$. Because $D=C_0\pm t+\lambda F$ on $S_\pm$, every $x_+\in S_+$ and $x_-\in S_-$ obey $F(x_-)\ge F(x_+)+\theta-\eta>F(x_+)$; combined with $\min_\T F=\min_S F$, this forces $\min_\T F=\min_{S_+}F$. Setting $h_+:=\max_{S_+} H\in[0,\eta]$, we have $H\in[0,h_+]$ on $S_+$ and $H\ge h_++\theta-\eta$ on $S_-$. Let $E:=\{H\le h_+\}\supseteq S_+$ and $F_{\mathrm{set}}:=\{H\ge h_++\theta-\eta\}\supseteq S_-$ (disjoint compact sets), and orient $\T$ by reflection if needed so a shortest arc $(a,b)$ realizing $d:=\dist_\T(E,F_{\mathrm{set}})\in(0,\frac{1}{2}]$ satisfies $b=a+d$, $(a,b)\subseteq\T\setminus S$, $H(a)=h_+\le\eta$, and $H(b)=h_++\theta-\eta$ (hence $H(b)-H(a)=\theta-\eta$ identically).
+\begin{itemize}[leftmargin=1.5em]
+  \item At $\gamma=1$: $H''=-1$ on $(a,b)$ gives $\theta-\eta=H(b)-H(a)=H'(a)d-\frac{1}{2}d^2$, forcing $H'(a)>0$. Integrating $H''\le M$ backward from $a$ to the nearest zero $x_2$ of $H'$ gives $\frac{H'(a)^2}{2M}\le H(a)-H(x_2)\le h_+\le\eta$, so $H'(a)\le\sqrt{2M\eta}$ and $\theta-\eta\le \sqrt{2M\eta}\,d-\frac{1}{2}d^2\le M\eta$, i.e., $\Delta D=\lambda\eta\ge 2\alpha t$.
+  \item For $\gamma\in(0,1)$: since $w=0$ a.e.\ on $(a,b)$ and $G_s''<0$ on $(0,1)$ by~\eqref{eq:Gs-concave}, $H$ is strictly concave on $(a,b)$, so $\theta-\eta=H(b)-H(a)=\int_a^b H'\le H'(a)d$ and $p:=H'(a)>0$. By~\eqref{eq:Gs-holder}, $H'(a-y)\ge p-\frac{L_\gamma}{\alpha}y^\gamma$ on $[0,\frac{1}{2}]$, and $z_*:=(\frac{\alpha p}{L_\gamma})^{1/\gamma}\le(\frac{2\Delta G_s}{L_\gamma})^{1/\gamma}\le\frac{1}{2}$ unconditionally (as $L_\gamma\ge 4^{1+\gamma}\Delta G_s$). Integrating over $[0,z_*]$ using $H(a)=h_+\le\eta$ and $H(a-z_*)\ge 0$ yields
+  \[
+    0 \le H(a-z_*) \le h_+ - pz_* + \frac{L_\gamma}{\alpha(1+\gamma)}z_*^{1+\gamma}
+    \le \eta - \frac{\gamma}{1+\gamma}\left(\frac{\alpha}{L_\gamma}\right)^{1/\gamma} p^{\frac{1+\gamma}{\gamma}},
+  \]
+  so $H'(a)\le (\frac{1+\gamma}{\gamma})^{\frac{\gamma}{1+\gamma}}(\frac{L_\gamma}{\alpha})^{\frac{1}{1+\gamma}}\eta^{\frac{\gamma}{1+\gamma}}$. Multiplying by $d\le (\frac{\eta}{c_{\mathrm{gap}}(s)\alpha})^{\frac{1}{1+\gamma}}$ (Lemma~\ref{lem:gap}, using $H(a)=h_+\le\eta$) gives $\theta-\eta \le H'(a)d \le \Gamma_\gamma\alpha^{-\frac{2}{1+\gamma}}\eta$, hence $\Delta D = \lambda\eta \ge \frac{2\alpha^{\frac{2}{1+\gamma}}}{1+\Gamma_\gamma}t = c_{\mathrm{LB}}(\gamma)\alpha^{\frac{2}{1+\gamma}}t$.
+\end{itemize}
+Dividing by $D_{\inf}\le g_{W_{s,t}^\T}(\alpha)\le\frac{1}{2}(1+\eps_0(W_{s,t}^\T,\alpha))$ completes the proof of~\eqref{eq:thm4b-lb}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:barrier}(c): Cell-Averaged Finite-Graph Transfer}\label{sec:finite-transfer}
+
+For even $n$, partition $\Omega$ ($[0,1]$ or $\T$) into equal cells $I_i:=[\frac{i-1}{n},\frac{i}{n})$ ($1\le i\le n$), define $P_{ij}:=n^2\iint_{I_i\times I_j}W(x,y)\,dx\,dy$ ($i\neq j$, $P_{ii}:=0$), and sample $G_n=([n],E_n)$ with independent edges $\{i,j\}$ of probability $P_{ij}$. Because $n$ is even, the tilt is constant on each $I_i$. Let $L_1$ be the Lipschitz constant of $\lambda F$ for any $w$ of mass $\ge\alpha/2$: $L_1=2\lambda$ for $W_{\mathrm{abs},t}$ (since $|U|\le 1$) and $L_1=\frac{4\lambda\Delta G_s}{\alpha}$ for $W_{s,t}^\T$ (by~\eqref{eq:Gs-holder}). Set $\beta:=\min(\frac{\alpha}{8},\frac{\alpha\Delta_*}{32})$ and
+\[
+  n_0(W,\gamma_0,\alpha):=\max\!\left\{\frac{16}{\alpha},\ \frac{16}{\gamma_0},\ \frac{16L_1+64/\alpha}{\Delta_*},\ \left(\frac{48}{\alpha\beta\Delta_*}\right)^2\right\}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:barrier}\textup{(c)}]
+Since $\alpha<1$, $\beta<\frac{1}{8}$, and $\Delta_*\le 1$, every $n\ge n_0$ obeys $n>384^2=147{,}456$. For $S\subseteq[n]$ of size $k=|S|$, let $w_S:=\sum_{i\in S}\ind_{I_i}$ (mass $k/n$) and $\overline{D}_S(i):=n\int_{I_i}D_W(w_S)$. Because $P_{ij}$ is the exact off-diagonal cell average and $0\le W\le 1$,
+\begin{equation}\label{eq:cell-avg}
+  n^2\langle w_S,Ww_S\rangle - k \le e_P(S,S) := \sum_{i,j\in S}P_{ij} \le n^2\langle w_S,Ww_S\rangle,
+  \qquad
+  \left|\frac{\E[\deg_{G_n[S]}(i)]}{k}-\overline{D}_S(i)\right|\le \frac{1}{k}.
+\end{equation}
+
+\emph{Concentration.} Let $E:=A-P$. For fixed $U,S\subseteq[n]$, $e_E(U,S)=\sum_{a<b}c_{ab}E_{ab}$ with $c_{ab}\in\{0,1,2\}$ and $\sum c_{ab}^2\le 4n^2$. Hoeffding's inequality gives $\Prob(|e_E(U,S)|>3n^{3/2})\le 2e^{-4.5n}$, so a union bound over all $4^n$ pairs $(U,S)$ yields $\Prob(\mathcal{E}_{\mathrm{cut}})\ge 1-2\cdot 4^n e^{-4.5n}\ge 1-2e^{-3n}$, where $\mathcal{E}_{\mathrm{cut}}:=\{\forall U,S:|e_{G_n}(U,S)-e_P(U,S)|\le 3n^{3/2}\}$. Likewise, for fixed $S$ with $k\ge\gamma_0 n\ge 16$, $d(G_n[S])-\frac{e_P(S,S)}{k(k-1)}$ is the average of $\binom{k}{2}$ independent variables in intervals of length $1$; Hoeffding gives $\Prob(d(G_n[S])>\frac{e_P(S,S)}{k(k-1)}+\frac{2}{\gamma_0\sqrt{n}})\le e^{-k(k-1)\cdot 4/(\gamma_0^2 n)}\le e^{-3.75n}$, so a union bound over $2^n$ subsets gives $\Prob(\mathcal{E}_{\mathrm{cap}})\ge 1-e^{-3n}$, and $\Prob(\mathcal{E}_{\mathrm{cut}}\cap\mathcal{E}_{\mathrm{cap}})\ge 1-3e^{-3n}\ge 1-3e^{-n}$.
+
+On $\mathcal{E}_{\mathrm{cut}}\cap\mathcal{E}_{\mathrm{cap}}$, taking $U=S=[n]$ with~\eqref{eq:cell-avg} yields $|d(G_n)-\frac{1}{2}|\le\frac{3\sqrt{n}+1}{n-1}\le\frac{4}{\sqrt{n}}$ (proving~(i)), so $d(G_n)\ge\frac{1}{2}-\frac{4}{384}>\frac{47}{96}$. For any $|S|=k\ge\gamma_0 n$, $\mathcal{E}_{\mathrm{cap}}$ and~\eqref{eq:cell-avg} (with $1+\eps_0\le 2$, $k-1\ge\frac{15}{16}\gamma_0 n$, and $n>384^2$) give $d(G_n[S]) \le \frac{1}{2}(1+\eps_0(W,\gamma_0))+\frac{16}{15\gamma_0 n}+\frac{2}{\gamma_0\sqrt{n}} \le \frac{1}{2}(1+\eps_0(W,\gamma_0))+\frac{2.01}{\gamma_0\sqrt{n}}$, hence $d(G_n[S])/d(G_n)\le 1+\eps_0 + \frac{(1+\eps_0)(1/2-d(G_n))+2.01/(\gamma_0\sqrt{n})}{d(G_n)}\le 1+\eps_0+\frac{8+2.01}{(47/96)\gamma_0\sqrt{n}}<1+\eps_0+\frac{24}{\gamma_0\sqrt{n}}$, proving~(ii).
+
+\emph{Trimming for~(iii).} Fix any $|S|=k\ge\alpha n$, and set $r:=\lceil\beta n\rceil\le\beta n+1$. Since $\beta\le\frac{\alpha}{8}$ and $n\ge\frac{16}{\alpha}$, $2r\le\frac{3\alpha}{8}n$ and $k-2r>\frac{\alpha}{2}n$. Let $U_+,U_-\subseteq S$ be the top and bottom $r$ vertices sorted by $\overline{D}_S(i)$, set $S':=S\setminus(U_+\cup U_-)$, $M_{\mathrm{hi}}:=\max_{S'}\overline{D}_S$, and $M_{\mathrm{lo}}:=\min_{S'}\overline{D}_S$. Because $0\le W\le 1$, $|D_W(w_S)-D_W(w_{S'})|\le\frac{4r}{k}$ pointwise; since the tilt is constant on cells and $\lambda F$ is $L_1$-Lipschitz, $|D_W(w_{S'})(x)-\overline{D}_{S'}(i)|\le\frac{L_1}{n}$ on $I_i$. Applying the continuum barrier to $w_{S'}$ (mass $\ge\alpha/2$) gives $M_{\mathrm{hi}}-M_{\mathrm{lo}} \ge \Delta_* - \frac{8r}{k} - \frac{2L_1}{n} \ge \Delta_* - \frac{8\beta}{\alpha} - \frac{2L_1+8/\alpha}{n} \ge \frac{5}{8}\Delta_*$. Averaging degrees over $U_+$ and $U_-$ and applying $\mathcal{E}_{\mathrm{cut}}$ and~\eqref{eq:cell-avg} yields
+\[
+  \frac{\Delta(G_n[S])-\delta(G_n[S])}{k}
+  \ge \frac{e_{G_n}(U_+,S)-e_{G_n}(U_-,S)}{rk}
+  \ge (M_{\mathrm{hi}}-M_{\mathrm{lo}}) - \frac{2}{\alpha n} - \frac{6}{\alpha\beta\sqrt{n}}
+  \ge \frac{3}{8}\Delta_* > \frac{1}{4}\Delta_*.
+\]
+Finally, $\frac{\delta(G_n[S])}{k}\le \frac{e_{G_n}(S,S)}{k^2}\le \frac{1}{2}(1+\eps_0(W,\alpha))+\frac{3}{\alpha^2\sqrt{n}}$; dividing gives~(iii).
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:osc}: Two-Sided Oscillation Barrier}\label{sec:osc}
+
+\begin{proof}[Proof of Proposition~\ref{prop:osc}]
+(1) Each shell $Q_{j+r}$ has area $\frac{15}{16}\,4^{-2j}16^{-r}$. Writing $\rho_m:=\rho_+$ ($m$ even) and $\rho_-$ ($m$ odd) and summing over even and odd $r\ge 0$ (using $\sum_{m=0}^\infty 16^{-2m}=\frac{256}{255}$ and $255=15\cdot 17$) gives $4^{2j}\iint_{I_j^2} W_\infty = \sum_{r=0}^\infty\frac{15}{16}16^{-r}\rho_{j+r} = \frac{16\rho_j+\rho_{j+1}}{17}$, which equals $p_+$ for even $j$ and $p_-$ for odd $j$ upon substituting $\rho_\pm=\frac{16p_\pm-p_\mp}{15}$.
+
+(2) Build $G_L$ bottom-up from $j=L-1$ ($|V_{L-1}|=4$) to $j=0$ ($|V_0|=4^L$) with $e_j:=\lfloor p_j\binom{4^{L-j}}{2}+\frac{1}{2}\rfloor$. At step $j\le L-2$ ($m:=4^{L-1-j}\ge 4$), the outer shell $\binom{V_j}{2}\setminus\binom{V_{j+1}}{2}$ has $M_j:=\binom{4m}{2}-\binom{m}{2}=\frac{3m(5m-1)}{2}\ge 114$ pairs and requires $E_j^{\mathrm{out}}:=e_j-e_{j+1}$ edges, with
+\[
+  \frac{E_j^{\mathrm{out}}}{M_j} = p_j + \frac{m-1}{15m-3}(p_j-p_{j+1}) + \frac{\theta_j-\theta_{j+1}}{M_j},
+  \qquad |\theta_j|,|\theta_{j+1}|\le\tfrac{1}{2}.
+\]
+Since $0<\frac{m-1}{15m-3}<\frac{1}{15}$, the first two terms lie strictly in $(\rho_-,\rho_+)$; hence $\min(1-\rho_+,\rho_-)\ge \frac{1}{M_j}$ guarantees $0<E_j^{\mathrm{out}}<M_j$, permitting deterministic edge placement. For $(p_-,p_+)=(\frac{1}{3},\frac{1}{2})$, $6\mid\binom{4^k}{2}=2\cdot 4^{k-1}(4^k-1)$ for every $k\ge 1$, so $\theta_j=0$ identically. For $p_+=\frac{1}{2}$ and $p_-=\frac{1}{2}(1-2\eps_0)$ ($\eps_0\in(0,\frac{1}{4})$), $\min(1-\rho_+,\rho_-)>\frac{7}{30}>\frac{1}{114}$, and once $\binom{4^{k_0}}{2}\ge 4/\eps_0$ the rounding error is at most $\frac{\eps_0}{8}$, forcing $d(V_{\mathrm{odd}})<(1-\eps_0)d(V_{\mathrm{even}})$ and $d(V_{\mathrm{even}})>(1+\eps_0)d(V_{\mathrm{odd}})$ at every level.
+\end{proof}
+
+%=============================================================================
+\section{Concluding Remarks and Open Problems}\label{sec:concluding}
+%=============================================================================
+
+\paragraph{The sub-constant mass escape hatch.}
+Both the interval barrier~\eqref{eq:thm4a-lb} and the periodic Riesz barrier~\eqref{eq:thm4b-lb} obstruct breaking $\eps=\Theta(\sqrt{\eps_0})$ \emph{only} for procedures extracting a constant-fraction ($\alpha=\Omega(1)$) nearly regular induced subgraph from a one-sided density cap. Because both lower bounds decay polynomially in $\alpha$ ($\Omega(\alpha\eps_0^{2/3})$ at $\gamma=1$ and $\Omega_\gamma(\alpha^{\frac{2}{1+\gamma}}\eps_0^{\frac{1+\gamma}{2+\gamma}})$ for $\gamma\in(0,1)$), a regularization method extracting a subset of \emph{sub-constant} mass $\alpha=\mathrm{poly}(\eps)$ could evade Theorem~\ref{thm:barrier} while incurring only a $\mathrm{poly}(\eps)$ prefactor in Theorem~\ref{thm:dense}---leaving the exponent of $p$ or $n$ improved. Bypassing single-subset density increment altogether (e.g., via regular partitions or spectral decompositions enforcing local two-sided quasirandomness) also evades both Theorem~\ref{thm:barrier} and Proposition~\ref{prop:osc}.
+
+\paragraph{Open problems.}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \emph{Breaking $\eps^2$ in $f(n,1+\eps)$:} Can one prove $f(n,1+\eps)\ge n^{\Omega(\eps^c)}$ for some $c<2$ (or even $n^{\Omega(1)}$)? The best known upper bound $f(n,1+\eps)\le O(n/\log n)$~\cite[Proposition~1.5]{AKS08} does not decay with $\eps$.
+  \item \emph{Dense polynomial dependence:} In Theorem~\ref{thm:dense}, is $p^{\Theta(\eps^{-2})}n$ necessary, or does every $n$-vertex graph of density $p$ contain a $(1+\eps)$-nearly regular induced subgraph of order $\mathrm{poly}(\eps,p)\,n$?
+  \item \emph{Quantitative additive degree spread and Erd\H{o}s Problem~\#82:} Define $f_{\mathrm{add}}(n,d):=\min_{|V(G)|=n}\max\{|S|:\Delta(G[S])-\delta(G[S])\le d\}$. Following the December~2026 Lean~4 qualitative proof of $f(n,1)=f_{\mathrm{add}}(n,0)=\omega(\log n)$~\cite{KK26}, qualitative super-logarithmic growth holds for all $d\ge 0$, but the quantitative growth rate remains wide open: can one prove $f(n,1)\ge (\log n)^{1+\delta}$, $\Omega((\log n)^2/\log\log n)$, or $n^c$, and does the first additive relaxation $f_{\mathrm{add}}(n,1)$ (which removes parity obstructions) admit a quantitatively stronger bound such as $f_{\mathrm{add}}(n,1)\ge n^c$?
+\end{enumerate}
+
+\section*{Acknowledgments}
+The author acknowledges the use of large language models in an AI-assisted proof-exploration and formalization workflow; all deterministic main theorems (Theorems~\ref{thm:dense}--\ref{thm:general} and Corollary~\ref{cor:dichotomy}) were independently machine-checked in Lean~4 + Mathlib, and all analytic inequalities in Sections~\ref{sec:qp}--\ref{sec:barriers} were verified both analytically and via standalone numerical certification scripts.
+
+{\small
+\bibliographystyle{abbrv}
+\bibliography{refs}
+}
+
+\end{document}

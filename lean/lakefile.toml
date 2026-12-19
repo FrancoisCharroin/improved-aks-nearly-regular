@@ -1,0 +1,11 @@
+name = "ImprovedAKS"
+version = "0.1.0"
+defaultTargets = ["ImprovedAKS"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "ImprovedAKS"
